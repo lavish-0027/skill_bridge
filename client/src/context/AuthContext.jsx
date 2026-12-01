@@ -53,6 +53,19 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem('skillbridge_user', JSON.stringify(updatedUser));
   };
 
+  // Safely parse JSON payloads from auth endpoints to prevent raw "Unexpected end of JSON input" errors
+  const parseAuthResponse = async (response) => {
+    const text = await response.text();
+    if (!text) {
+      throw new Error('Backend server is unreachable. Please ensure the backend service is running.');
+    }
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error('Server returned an invalid response. Please check that the backend API is running properly.');
+    }
+  };
+
   // Register action
   const register = async (userData) => {
     setLoading(true);
@@ -64,7 +77,7 @@ export const AuthProvider = ({ children }) => {
         body: JSON.stringify(userData),
       });
 
-      const data = await response.json();
+      const data = await parseAuthResponse(response);
 
       if (!response.ok) {
         throw new Error(data.message || 'Registration failed');
@@ -95,7 +108,7 @@ export const AuthProvider = ({ children }) => {
         body: JSON.stringify({ email, password }),
       });
 
-      const data = await response.json();
+      const data = await parseAuthResponse(response);
 
       if (!response.ok) {
         throw new Error(data.message || 'Invalid email or password');
@@ -123,12 +136,7 @@ export const AuthProvider = ({ children }) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       });
-      let data = {};
-      try {
-        data = await response.json();
-      } catch {
-        throw new Error('Backend server is temporarily unreachable. Please ensure the backend is running.');
-      }
+      const data = await parseAuthResponse(response);
       if (!response.ok) {
         throw new Error(data.message || 'Failed to send verification code.');
       }
@@ -149,12 +157,7 @@ export const AuthProvider = ({ children }) => {
         body: JSON.stringify({ email, otp }),
       });
 
-      let data = {};
-      try {
-        data = await response.json();
-      } catch {
-        throw new Error('Backend server is temporarily unreachable. Please ensure the backend is running.');
-      }
+      const data = await parseAuthResponse(response);
 
       if (!response.ok) {
         throw new Error(data.message || 'Invalid or expired OTP code.');
