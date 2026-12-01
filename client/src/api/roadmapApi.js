@@ -27,11 +27,10 @@ export const roadmapApi = {
    * @param {'Not Started' | 'In Progress' | 'Completed'} status
    */
   updateTopicStatus: async (topicId, status) => {
-    const res = await request(`/roadmap/topic/${topicId}`, {
+    return request(`/roadmap/topic/${topicId}`, {
       method: 'PUT',
-      data: { status },
+      body: JSON.stringify({ status }),
     });
-    return res.data;
   },
 };
 

@@ -17,7 +17,8 @@ export default function CareersPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('http://127.0.0.1:5000/api/careers');
+      const apiBase = import.meta.env.VITE_API_URL || '/api';
+      const res = await fetch(`${apiBase}/careers`);
       if (!res.ok) {
         throw new Error(`Server returned HTTP ${res.status}`);
       }

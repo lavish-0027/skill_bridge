@@ -24,15 +24,35 @@ export const getAssessmentQuestions = async (req, res) => {
     }
 
     // 2. Fetch questions mapped to this career
-    const questions = await AssessmentQuestion.find({ career: user.targetCareer })
+    let questions = await AssessmentQuestion.find({ career: user.targetCareer })
       .select('-correctAnswer -explanation')
       .populate('skill', 'name category')
       .populate('career', 'title category');
 
+    // If career has fewer than 10 direct questions, augment with questions matching required skills
+    if (!questions || questions.length < 10) {
+      const Career = (await import('../models/Career.js')).default;
+      const careerDoc = await Career.findById(user.targetCareer);
+      if (careerDoc && careerDoc.requiredSkills && careerDoc.requiredSkills.length > 0) {
+        const existingIds = (questions || []).map((q) => q._id);
+        const needed = 10 - (questions ? questions.length : 0);
+        const skillQuestions = await AssessmentQuestion.find({
+          _id: { $nin: existingIds },
+          skill: { $in: careerDoc.requiredSkills },
+        })
+          .limit(needed)
+          .select('-correctAnswer -explanation')
+          .populate('skill', 'name category')
+          .populate('career', 'title category');
+
+        questions = [...(questions || []), ...skillQuestions];
+      }
+    }
+
     if (!questions || questions.length === 0) {
       return res.status(404).json({
         success: false,
-        message: 'No assessment questions currently available for your selected career track. Please select another track or check back soon.',
+        message: 'No assessment questions currently available. Please check back soon.',
       });
     }
 

@@ -20,6 +20,9 @@ client/dist/
 client/dist-ssr/
 build/
 dist/
+.vercel/
+__pycache__/
+*.pyc
 
 # Logs & Temporary Files
 logs/

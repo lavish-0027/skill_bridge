@@ -97,6 +97,8 @@ export const getOpportunityById = async (req, res, next) => {
         studentStatus: studentTracking ? studentTracking.status : null,
         savedAt: studentTracking ? studentTracking.savedAt : null,
         appliedAt: studentTracking ? studentTracking.appliedAt : null,
+        notes: studentTracking ? studentTracking.notes : null,
+        applicationDetails: studentTracking ? studentTracking.applicationDetails : null,
       },
     });
   } catch (error) {
@@ -181,6 +183,78 @@ export const updateOpportunityStatus = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: `Opportunity status updated to "${status}"`,
+      data: studentOpp,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * @desc    Submit direct application for an opportunity
+ * @route   POST /api/opportunities/:id/apply
+ * @access  Private (Student)
+ */
+export const applyForOpportunity = async (req, res, next) => {
+  try {
+    const opportunity = await Opportunity.findById(req.params.id);
+
+    if (!opportunity) {
+      return res.status(404).json({
+        success: false,
+        message: 'Opportunity not found',
+      });
+    }
+
+    const {
+      fullName,
+      email,
+      phone,
+      github,
+      linkedin,
+      portfolio,
+      resumeName,
+      coverNote,
+      mode = 'direct',
+    } = req.body;
+
+    const companyCode = (opportunity.company || 'JOB')
+      .replace(/[^a-zA-Z0-9]/g, '')
+      .slice(0, 8)
+      .toUpperCase();
+    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+    const applicationRef = `APP-${companyCode}-${Date.now().toString().slice(-4)}${randomSuffix}`;
+
+    const applicationDetails = {
+      fullName: fullName || req.user.name,
+      email: email || req.user.email,
+      phone: phone || '',
+      github: github || '',
+      linkedin: linkedin || '',
+      portfolio: portfolio || '',
+      resumeName: resumeName || 'Candidate_Resume.pdf',
+      coverNote: coverNote || '',
+      applicationRef,
+      mode,
+      submittedAt: new Date(),
+    };
+
+    const studentOpp = await StudentOpportunity.findOneAndUpdate(
+      { user: req.user._id, opportunity: req.params.id },
+      {
+        $set: {
+          status: 'Applied',
+          appliedAt: new Date(),
+          notes: coverNote || 'Direct application submitted via SkillBridge Portal',
+          applicationDetails,
+        },
+      },
+      { upsert: true, new: true }
+    );
+
+    res.status(200).json({
+      success: true,
+      message: `Successfully applied to ${opportunity.title} at ${opportunity.company}!`,
       data: studentOpp,
     });
   } catch (error) {

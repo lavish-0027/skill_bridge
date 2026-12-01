@@ -30,6 +30,7 @@ import roadmapApi from '../../api/roadmapApi';
 import projectApi from '../../api/projectApi';
 import opportunityApi from '../../api/opportunityApi';
 import { projects as fallbackProjects } from '../../data/projects';
+import PlacementPredictorCard from '../../components/ml/PlacementPredictorCard';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -135,15 +136,24 @@ export default function Dashboard() {
       {/* 1. Header with Welcome & Value Statement */}
       <PageHeader
         badge="Placement Readiness Console"
-        title={`Welcome back, ${studentName} 👋`}
-        subtitle="Let's continue building your career. Track competencies, resolve priority skill gaps, and prepare for placement drives."
+        title={
+          <span className="flex flex-wrap items-baseline gap-2">
+            <span>Welcome back,</span>
+            <span className="gradient-text-iridescent font-serif italic text-3xl sm:text-4xl md:text-5xl font-normal">
+              {studentName}
+            </span>
+            <span className="inline-block animate-wave origin-bottom-right">👋</span>
+          </span>
+        }
+        subtitle="Let's continue building your career. Track competencies, resolve priority skill gaps, and prepare for high-impact placement drives."
         action={
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Button
               variant="secondary"
               size="sm"
               icon={Sparkles}
               onClick={() => navigate('/student/ai-assistant')}
+              className="bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 border border-white/10"
             >
               Ask AI Assistant
             </Button>
@@ -152,6 +162,7 @@ export default function Dashboard() {
               size="sm"
               icon={ClipboardCheck}
               onClick={() => navigate('/student/assessment')}
+              className="bg-white hover:bg-amber-300 text-slate-950 font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)]"
             >
               Take Assessment
             </Button>
@@ -160,8 +171,8 @@ export default function Dashboard() {
       />
 
       {error && (
-        <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-sm flex items-center gap-3">
-          <AlertCircle className="w-5 h-5 flex-shrink-0 text-amber-600" />
+        <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-amber-300 text-sm flex items-center gap-3 backdrop-blur-md">
+          <AlertCircle className="w-5 h-5 flex-shrink-0 text-amber-400" />
           <span>{error}. Displaying available cached data.</span>
         </div>
       )}
@@ -169,16 +180,18 @@ export default function Dashboard() {
       {/* 2. Top Metric Cards: Target Career, Profile Completion, Active Skills & Opportunities */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Target Career Card */}
-        <Card hover className="flex flex-col justify-between">
+        <Card hover className="flex flex-col justify-between bg-[#0A0D15]/90 border border-white/[0.08] hover:border-amber-400/40 p-5 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
           <div>
-            <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-2">
-              <span>Target Role</span>
-              <Compass className="w-4 h-4 text-brand-600" />
+            <div className="flex items-center justify-between text-xs text-slate-400 font-medium mb-3">
+              <span className="uppercase tracking-wider text-[11px] font-semibold text-slate-400">Target Role</span>
+              <div className="w-7 h-7 rounded-lg bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
+                <Compass className="w-4 h-4" />
+              </div>
             </div>
-            <div className="text-lg font-extrabold text-slate-900 line-clamp-1">
+            <div className="text-xl font-extrabold text-white line-clamp-1 tracking-tight">
               {targetCareer ? targetCareer.title : 'No Career Selected'}
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
               {targetCareer 
                 ? `${targetCareer.category || 'Tech'} · ${targetCareer.salaryRange || 'Industry Standard'}`
                 : 'Select your target career to get custom roadmaps'
@@ -187,48 +200,52 @@ export default function Dashboard() {
           </div>
           <Link
             to="/student/careers"
-            className="mt-4 text-xs font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1"
+            className="mt-5 text-xs font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 group transition-colors"
           >
             <span>{targetCareer ? 'Change role goal' : 'Choose target career'}</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </Card>
 
         {/* Profile Completion Card */}
-        <Card hover className="flex flex-col justify-between">
+        <Card hover className="flex flex-col justify-between bg-[#0A0D15]/90 border border-white/[0.08] hover:border-amber-400/40 p-5 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
           <div>
-            <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-2">
-              <span>Profile Readiness</span>
-              <UserCheck className="w-4 h-4 text-emerald-600" />
+            <div className="flex items-center justify-between text-xs text-slate-400 font-medium mb-3">
+              <span className="uppercase tracking-wider text-[11px] font-semibold text-slate-400">Profile Readiness</span>
+              <div className="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                <UserCheck className="w-4 h-4" />
+              </div>
             </div>
-            <div className="text-2xl font-extrabold text-slate-900 flex items-baseline gap-1">
+            <div className="text-2xl font-extrabold text-white flex items-baseline gap-1.5 tracking-tight">
               {completionRate}%
-              <span className="text-xs font-normal text-slate-500">completed</span>
+              <span className="text-xs font-medium text-slate-400">completed</span>
             </div>
-            <div className="mt-3">
+            <div className="mt-3.5">
               <ProgressBar value={completionRate} color={completionRate >= 80 ? 'emerald' : 'brand'} height="md" />
             </div>
           </div>
           <Link
             to="/student/profile"
-            className="mt-4 text-xs font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1"
+            className="mt-5 text-xs font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 group transition-colors"
           >
             <span>Complete profile</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </Card>
 
         {/* Diagnostic Assessment Card */}
-        <Card hover className="flex flex-col justify-between">
+        <Card hover className="flex flex-col justify-between bg-[#0A0D15]/90 border border-white/[0.08] hover:border-amber-400/40 p-5 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
           <div>
-            <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-2">
-              <span>Diagnostic Assessment</span>
-              <ClipboardCheck className="w-4 h-4 text-brand-600" />
+            <div className="flex items-center justify-between text-xs text-slate-400 font-medium mb-3">
+              <span className="uppercase tracking-wider text-[11px] font-semibold text-slate-400">Diagnostic Assessment</span>
+              <div className="w-7 h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                <ClipboardCheck className="w-4 h-4" />
+              </div>
             </div>
             {latestAssessment ? (
               <>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-extrabold text-slate-900">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="text-2xl font-extrabold text-white tracking-tight">
                     {latestAssessment.percentage}%
                   </span>
                   <Badge
@@ -246,16 +263,16 @@ export default function Dashboard() {
                     {latestAssessment.performance}
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-slate-400 mt-1.5">
                   {latestAssessment.correctAnswers} of {latestAssessment.totalQuestions} questions correct
                 </p>
               </>
             ) : (
               <>
-                <div className="text-lg font-bold text-slate-700">
+                <div className="text-xl font-bold text-slate-300">
                   Not Taken
                 </div>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-slate-400 mt-1.5">
                   Verify your core technical competencies
                 </p>
               </>
@@ -263,24 +280,26 @@ export default function Dashboard() {
           </div>
           <Link
             to={latestAssessment ? "/student/assessment-result" : "/student/assessment"}
-            className="mt-4 text-xs font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1"
+            className="mt-5 text-xs font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 group transition-colors"
           >
             <span>{latestAssessment ? 'View full score' : 'Start assessment'}</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </Card>
 
         {/* Placement Skill Gaps Card */}
-        <Card hover className="flex flex-col justify-between">
+        <Card hover className="flex flex-col justify-between bg-[#0A0D15]/90 border border-white/[0.08] hover:border-amber-400/40 p-5 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
           <div>
-            <div className="flex items-center justify-between text-xs text-slate-500 font-medium mb-2">
-              <span>Skill Gaps</span>
-              <TrendingUp className="w-4 h-4 text-amber-600" />
+            <div className="flex items-center justify-between text-xs text-slate-400 font-medium mb-3">
+              <span className="uppercase tracking-wider text-[11px] font-semibold text-slate-400">Skill Gaps</span>
+              <div className="w-7 h-7 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
+                <TrendingUp className="w-4 h-4" />
+              </div>
             </div>
             {skillGapData?.assessmentCompleted ? (
               <>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-extrabold text-slate-900">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="text-2xl font-extrabold text-white tracking-tight">
                     {skillGapData.summary.skillsNeedingImprovement}
                   </span>
                   <Badge
@@ -294,17 +313,17 @@ export default function Dashboard() {
                       : 'Benchmark Ready'}
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-slate-400 mt-1.5">
                   {skillGapData.summary.benchmarkReadyCount} of {skillGapData.summary.totalRequiredSkills} required skills mastered
                 </p>
               </>
             ) : (
               <>
-                <div className="text-2xl font-extrabold text-slate-900 flex items-baseline gap-1">
+                <div className="text-2xl font-extrabold text-white flex items-baseline gap-1.5 tracking-tight">
                   {studentSkills.length}
-                  <span className="text-xs font-normal text-slate-500">skills recorded</span>
+                  <span className="text-xs font-normal text-slate-400">skills recorded</span>
                 </div>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-slate-400 mt-1.5">
                   Take assessment to calculate live role gaps
                 </p>
               </>
@@ -312,25 +331,33 @@ export default function Dashboard() {
           </div>
           <Link
             to={skillGapData?.assessmentCompleted ? "/student/skill-gap" : "/student/assessment"}
-            className="mt-4 text-xs font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1"
+            className="mt-5 text-xs font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 group transition-colors"
           >
             <span>{skillGapData?.assessmentCompleted ? 'Analyze skill gaps' : 'Take quiz to evaluate'}</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </Card>
       </div>
 
+      {/* Feature 1: Machine Learning Placement Probability Predictor & What-If Simulator */}
+      <PlacementPredictorCard
+        profile={profile}
+        latestAssessment={latestAssessment}
+        roadmap={roadmap}
+        completedProjectsCount={recommendedProjects?.filter(p => p.studentProgress?.status === 'Completed')?.length || 1}
+      />
+
       {/* Latest Assessment Prominent Action Card */}
       {latestAssessment ? (
-        <Card padding="md" className="bg-gradient-to-r from-emerald-50/50 via-white to-brand-50/30 border-emerald-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-lg flex-shrink-0 shadow-2xs">
+        <div className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-[#0A0D15] to-amber-950/20 p-5 sm:p-6 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.5)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative z-10">
+            <div className="flex items-start gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center font-black text-xl flex-shrink-0 shadow-[0_0_25px_rgba(16,185,129,0.25)]">
                 {latestAssessment.percentage}%
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
                     Latest Skill Assessment
                   </span>
                   <Badge
@@ -348,21 +375,22 @@ export default function Dashboard() {
                     {latestAssessment.performance}
                   </Badge>
                 </div>
-                <h3 className="text-sm font-extrabold text-slate-900 mt-0.5">
+                <h3 className="text-base font-extrabold text-white mt-1">
                   {latestAssessment.career?.title || 'Technical Diagnostic Assessment'}
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-400 mt-1">
                   Completed on {new Date(latestAssessment.completedAt).toLocaleDateString()} · {latestAssessment.correctAnswers} of {latestAssessment.totalQuestions} questions correct ({latestAssessment.skillResults?.length || 0} skills evaluated)
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 flex-shrink-0">
+            <div className="flex items-center gap-3 flex-shrink-0">
               <Button
                 variant="secondary"
                 size="sm"
                 icon={ClipboardCheck}
                 onClick={() => navigate('/student/assessment')}
+                className="bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/10"
               >
                 Retake Quiz
               </Button>
@@ -372,27 +400,28 @@ export default function Dashboard() {
                 icon={ArrowRight}
                 iconPosition="right"
                 onClick={() => navigate('/student/assessment-result')}
+                className="bg-white hover:bg-amber-300 text-slate-950 font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)]"
               >
                 View Full Result
               </Button>
             </div>
           </div>
-        </Card>
+        </div>
       ) : (
-        <Card padding="md" className="bg-gradient-to-r from-brand-50/60 via-white to-indigo-50/40 border-brand-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-base flex-shrink-0">
+        <div className="relative overflow-hidden rounded-2xl border border-amber-400/30 bg-gradient-to-r from-amber-950/30 via-[#0A0D15] to-indigo-950/20 p-5 sm:p-6 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.5)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative z-10">
+            <div className="flex items-start gap-4">
+              <div className="w-13 h-13 rounded-2xl bg-amber-400/10 border border-amber-400/25 text-amber-400 flex items-center justify-center font-bold text-lg flex-shrink-0">
                 <ClipboardCheck className="w-6 h-6" />
               </div>
               <div>
-                <div className="text-xs font-bold text-brand-800 uppercase tracking-wider">
+                <div className="text-xs font-bold text-amber-400 uppercase tracking-wider">
                   Diagnostic Evaluation Pending
                 </div>
-                <h3 className="text-sm font-extrabold text-slate-900 mt-0.5">
+                <h3 className="text-base font-extrabold text-white mt-1">
                   You haven't completed your skill assessment yet
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-400 mt-1">
                   Take a 10-question diagnostic quiz tailored to your target career to benchmark your technical foundation.
                 </p>
               </div>
@@ -403,24 +432,25 @@ export default function Dashboard() {
               size="sm"
               icon={ClipboardCheck}
               onClick={() => navigate('/student/assessment')}
+              className="bg-white hover:bg-amber-300 text-slate-950 font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)]"
             >
               Take Assessment
             </Button>
           </div>
-        </Card>
+        </div>
       )}
 
       {/* Skill Gap Analysis Highlight Card */}
       {skillGapData?.assessmentCompleted && (
-        <Card padding="md" className="border-amber-200 bg-gradient-to-r from-amber-50/40 via-white to-brand-50/20">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-base flex-shrink-0 shadow-2xs">
+        <div className="relative overflow-hidden rounded-2xl border border-amber-400/25 bg-gradient-to-r from-amber-950/30 via-[#0A0D15] to-brand-950/20 p-5 sm:p-6 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.5)]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
+            <div className="flex items-start gap-4">
+              <div className="w-13 h-13 rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-400 flex items-center justify-center font-bold text-lg flex-shrink-0 shadow-[0_0_20px_rgba(245,158,11,0.2)]">
                 <TrendingUp className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-amber-800 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">
                     Role Skill Gap Diagnosis
                   </span>
                   <Badge variant={skillGapData.summary.highPriorityCount > 0 ? 'rose' : 'amber'} size="sm">
@@ -429,10 +459,10 @@ export default function Dashboard() {
                       : `${skillGapData.summary.skillsNeedingImprovement} Gaps Identified`}
                   </Badge>
                 </div>
-                <h3 className="text-sm font-extrabold text-slate-900 mt-0.5">
+                <h3 className="text-base font-extrabold text-white mt-1">
                   {skillGapData.targetCareer?.title || 'Target Career Track'} · Readiness: {skillGapData.summary.readinessScore}%
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-400 mt-1">
                   {skillGapData.summary.benchmarkReadyCount} of {skillGapData.summary.totalRequiredSkills} core competencies meet the 80% placement benchmark ({skillGapData.summary.highPriorityCount} High, {skillGapData.summary.mediumPriorityCount} Medium, {skillGapData.summary.lowPriorityCount} Low priority).
                 </p>
               </div>
@@ -444,34 +474,35 @@ export default function Dashboard() {
               icon={ArrowRight}
               iconPosition="right"
               onClick={() => navigate('/student/skill-gap')}
+              className="bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/10"
             >
               Analyze Skill Gaps
             </Button>
           </div>
-        </Card>
+        </div>
       )}
 
       {/* 2.5 Personalized Learning Roadmap Widget */}
       {roadmap ? (
-        <Card padding="md" className="border-brand-200 bg-gradient-to-r from-brand-50/50 via-white to-purple-50/30">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-base flex-shrink-0 shadow-2xs">
+        <div className="relative overflow-hidden rounded-2xl border border-indigo-500/30 bg-gradient-to-r from-indigo-950/40 via-[#0A0D15] to-purple-950/30 p-5 sm:p-6 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.5)]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
+            <div className="flex items-start gap-4">
+              <div className="w-13 h-13 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-400 flex items-center justify-center font-bold text-lg flex-shrink-0 shadow-[0_0_20px_rgba(99,102,241,0.25)]">
                 <Milestone className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-brand-800 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">
                     Personalized Learning Roadmap
                   </span>
                   <Badge variant={roadmap.progress === 100 ? 'emerald' : roadmap.progress > 0 ? 'brand' : 'slate'} size="sm">
                     {roadmap.progress}% Completed
                   </Badge>
                 </div>
-                <h3 className="text-sm font-extrabold text-slate-900 mt-0.5">
+                <h3 className="text-base font-extrabold text-white mt-1">
                   {roadmap.career?.title || targetCareer?.title || 'Target Track'} · {roadmap.completedTopics} of {roadmap.totalTopics} Modules Finished
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-400 mt-1">
                   {(() => {
                     let focusTopic = null;
                     let focusSkill = null;
@@ -498,19 +529,22 @@ export default function Dashboard() {
               icon={ArrowRight}
               iconPosition="right"
               onClick={() => navigate('/student/roadmap')}
+              className="bg-white hover:bg-amber-300 text-slate-950 font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)]"
             >
               Continue Roadmap
             </Button>
           </div>
-        </Card>
+        </div>
       ) : skillGapData?.assessmentCompleted ? (
-        <Card padding="md" className="border-dashed border-2 border-brand-200 bg-brand-50/20">
+        <div className="rounded-2xl border border-dashed border-amber-400/30 bg-amber-400/[0.03] p-5 sm:p-6 backdrop-blur-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <Milestone className="w-6 h-6 text-brand-600 flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 flex-shrink-0">
+                <Milestone className="w-5 h-5" />
+              </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-900">Your personalized roadmap is ready to generate</h4>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <h4 className="text-sm font-bold text-white">Your personalized roadmap is ready to generate</h4>
+                <p className="text-xs text-slate-400 mt-1">
                   Convert your {skillGapData.summary.skillsNeedingImprovement} identified skill gaps into an actionable, step-by-step curriculum.
                 </p>
               </div>
@@ -520,17 +554,19 @@ export default function Dashboard() {
               size="sm"
               icon={Sparkles}
               onClick={() => navigate('/student/roadmap')}
+              className="bg-white hover:bg-amber-300 text-slate-950 font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)]"
             >
               Generate Roadmap
             </Button>
           </div>
-        </Card>
+        </div>
       ) : null}
 
       {/* 3. Quick Action Buttons Row */}
-      <Card padding="md" className="bg-gradient-to-r from-brand-50/50 via-white to-indigo-50/30">
-        <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-          Quick Navigation
+      <div className="bg-[#0A0D15]/90 border border-white/[0.08] p-5 sm:p-6 rounded-2xl backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3.5 flex items-center gap-2">
+          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+          <span>Quick Navigation</span>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <Button
@@ -538,6 +574,7 @@ export default function Dashboard() {
             size="sm"
             icon={UserCheck}
             onClick={() => navigate('/student/profile')}
+            className="bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 hover:border-amber-400/30 rounded-xl"
           >
             Edit Profile & Skills
           </Button>
@@ -546,6 +583,7 @@ export default function Dashboard() {
             size="sm"
             icon={Compass}
             onClick={() => navigate('/student/careers')}
+            className="bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 hover:border-amber-400/30 rounded-xl"
           >
             Choose Career Track
           </Button>
@@ -554,6 +592,7 @@ export default function Dashboard() {
             size="sm"
             icon={ClipboardCheck}
             onClick={() => navigate('/student/assessment')}
+            className="bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 hover:border-amber-400/30 rounded-xl"
           >
             Take Assessment
           </Button>
@@ -562,6 +601,7 @@ export default function Dashboard() {
             size="sm"
             icon={TrendingUp}
             onClick={() => navigate('/student/skill-gap')}
+            className="bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 hover:border-amber-400/30 rounded-xl"
           >
             View Skill Gap
           </Button>
@@ -570,6 +610,7 @@ export default function Dashboard() {
             size="sm"
             icon={Milestone}
             onClick={() => navigate('/student/roadmap')}
+            className="bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/10 hover:border-amber-400/30 rounded-xl"
           >
             Continue Roadmap
           </Button>
@@ -578,11 +619,12 @@ export default function Dashboard() {
             size="sm"
             icon={Sparkles}
             onClick={() => navigate('/student/ai-assistant')}
+            className="bg-gradient-to-r from-amber-400 via-orange-500 to-indigo-600 text-slate-950 font-bold hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] border-0 rounded-xl"
           >
             Ask AI Assistant
           </Button>
         </div>
-      </Card>
+      </div>
 
       {/* 4. Current Profile Skills & Target Career Required Skills */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -590,12 +632,12 @@ export default function Dashboard() {
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-white tracking-tight">
                 Current Competencies
               </h2>
-              <p className="text-xs text-slate-500">Skills added to your student profile</p>
+              <p className="text-xs text-slate-400">Skills added to your student profile</p>
             </div>
-            <Link to="/student/profile" className="text-xs font-semibold text-brand-600 hover:text-brand-700">
+            <Link to="/student/profile" className="text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors">
               Update skills &rarr;
             </Link>
           </div>
@@ -603,20 +645,21 @@ export default function Dashboard() {
           {loading ? (
             <div className="space-y-3">
               {[1, 2, 3].map(i => (
-                <div key={i} className="h-16 bg-slate-100 rounded-xl animate-pulse" />
+                <div key={i} className="h-16 bg-white/[0.04] border border-white/[0.06] rounded-xl animate-pulse" />
               ))}
             </div>
           ) : studentSkills.length === 0 ? (
-            <Card padding="lg" className="text-center py-8">
-              <BookOpen className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-              <h3 className="text-sm font-bold text-slate-700">No skills added yet</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1 mb-4">
+            <Card padding="lg" className="text-center py-8 bg-[#0A0D15]/80 border border-white/[0.08]">
+              <BookOpen className="w-10 h-10 text-slate-500 mx-auto mb-3" />
+              <h3 className="text-sm font-bold text-slate-200">No skills added yet</h3>
+              <p className="text-xs text-slate-400 max-w-sm mx-auto mt-1 mb-4">
                 Add the technologies and programming languages you know to calculate your skill gaps.
               </p>
               <Button
                 variant="primary"
                 size="sm"
                 onClick={() => navigate('/student/profile')}
+                className="bg-white hover:bg-amber-300 text-slate-950 font-bold"
               >
                 Add Skills in Profile
               </Button>
@@ -627,13 +670,16 @@ export default function Dashboard() {
                 const skillName = item.skill?.name || 'Skill';
                 const skillCategory = item.skill?.category || 'General';
                 return (
-                  <Card key={item.skill?._id || idx} padding="sm" className="flex items-center justify-between gap-4">
+                  <div
+                    key={item.skill?._id || idx}
+                    className="p-3.5 rounded-xl bg-[#0A0D15]/80 border border-white/[0.08] hover:border-amber-400/30 transition-all duration-200 flex items-center justify-between gap-4 shadow-sm"
+                  >
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 font-bold text-xs">
+                      <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center text-amber-400 font-bold text-xs font-mono">
                         {idx + 1}
                       </div>
                       <div>
-                        <div className="text-sm font-bold text-slate-900">{skillName}</div>
+                        <div className="text-sm font-bold text-white">{skillName}</div>
                         <div className="text-xs text-slate-400">{skillCategory}</div>
                       </div>
                     </div>
@@ -643,7 +689,7 @@ export default function Dashboard() {
                         {item.level || 'Beginner'}
                       </Badge>
                     </div>
-                  </Card>
+                  </div>
                 );
               })}
             </div>
@@ -654,49 +700,50 @@ export default function Dashboard() {
         <div className="lg:col-span-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-white tracking-tight">
                 Career Benchmark Requirements
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 {targetCareer ? targetCareer.title : 'Target Career'}
               </p>
             </div>
-            <Link to="/student/careers" className="text-xs font-semibold text-brand-600 hover:text-brand-700">
+            <Link to="/student/careers" className="text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors">
               All tracks &rarr;
             </Link>
           </div>
 
           {!targetCareer ? (
-            <Card padding="lg" className="text-center py-8 border-dashed border-2">
-              <Target className="w-10 h-10 text-brand-400 mx-auto mb-3" />
-              <h3 className="text-sm font-bold text-slate-700">No Target Career Selected</h3>
-              <p className="text-xs text-slate-500 max-w-xs mx-auto mt-1 mb-4">
+            <Card padding="lg" className="text-center py-8 border-dashed border border-white/20 bg-white/[0.02]">
+              <Target className="w-10 h-10 text-amber-400 mx-auto mb-3" />
+              <h3 className="text-sm font-bold text-slate-200">No Target Career Selected</h3>
+              <p className="text-xs text-slate-400 max-w-xs mx-auto mt-1 mb-4">
                 Choose your desired job role to see required placement skills and benchmark criteria.
               </p>
               <Button
                 variant="primary"
                 size="sm"
                 onClick={() => navigate('/student/careers')}
+                className="bg-white hover:bg-amber-300 text-slate-950 font-bold"
               >
                 Choose Career Track
               </Button>
             </Card>
           ) : (
             <div className="space-y-3">
-              <Card padding="md" className="bg-brand-50/50 border-brand-200">
-                <div className="text-xs font-bold text-brand-800 uppercase tracking-wider mb-1">
+              <div className="p-4 rounded-xl bg-[#0E1322] border border-amber-400/20 shadow-sm">
+                <div className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">
                   Target Role
                 </div>
-                <div className="text-base font-extrabold text-slate-900">
+                <div className="text-base font-extrabold text-white">
                   {targetCareer.title}
                 </div>
-                <p className="text-xs text-slate-600 mt-1">
+                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
                   {targetCareer.description}
                 </p>
-              </Card>
+              </div>
 
               <div className="space-y-2">
-                <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
                   Required Core Skills ({targetCareer.requiredSkills?.length || 0})
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -711,21 +758,21 @@ export default function Dashboard() {
                           key={reqSkill._id || reqSkill.name}
                           className={`text-xs px-2.5 py-1 rounded-lg font-medium inline-flex items-center gap-1.5 border transition-all ${
                             isAcquired
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold'
-                              : 'bg-white text-slate-700 border-slate-200'
+                              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 font-semibold shadow-xs'
+                              : 'bg-white/[0.04] text-slate-300 border-white/[0.08] hover:border-white/20'
                           }`}
                         >
                           {isAcquired ? (
-                            <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                            <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                           ) : (
-                            <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-slate-500" />
                           )}
                           {reqSkill.name}
                         </span>
                       );
                     })
                   ) : (
-                    <span className="text-xs text-slate-400">No specific skills listed</span>
+                    <span className="text-xs text-slate-500">No specific skills listed</span>
                   )}
                 </div>
               </div>
@@ -738,10 +785,10 @@ export default function Dashboard() {
       <div>
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">Recommended Projects</h2>
-            <p className="text-xs text-slate-500">Hands-on capstones mapped to close your identified skill gaps</p>
+            <h2 className="text-lg font-bold text-white tracking-tight">Recommended Projects</h2>
+            <p className="text-xs text-slate-400">Hands-on capstones mapped to close your identified skill gaps</p>
           </div>
-          <Link to="/student/projects" className="text-xs font-semibold text-brand-600 hover:text-brand-700">
+          <Link to="/student/projects" className="text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors">
             View all projects &rarr;
           </Link>
         </div>
@@ -751,7 +798,7 @@ export default function Dashboard() {
             recommendedProjects.map((rec) => {
               const proj = rec.project;
               return (
-                <Card key={proj._id} hover padding="md" className="flex flex-col justify-between">
+                <Card key={proj._id} hover padding="md" className="flex flex-col justify-between bg-[#0A0D15]/90 border border-white/[0.08] hover:border-amber-400/40 p-5 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-1.5">
@@ -761,20 +808,20 @@ export default function Dashboard() {
                         >
                           {proj.difficulty}
                         </Badge>
-                        <span className="text-xs text-slate-400 font-medium">~{proj.estimatedHours} hrs</span>
+                        <span className="text-xs text-slate-400 font-medium font-mono">~{proj.estimatedHours} hrs</span>
                       </div>
-                      <span className="text-3xs font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md flex items-center gap-0.5">
-                        <Sparkles className="w-2.5 h-2.5 text-brand-500" />
+                      <span className="text-3xs font-bold text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded-md flex items-center gap-1">
+                        <Sparkles className="w-2.5 h-2.5 text-amber-400" />
                         Score: {rec.relevanceScore}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-slate-900 mb-1.5">{proj.title}</h3>
-                    <p className="text-xs text-slate-500 line-clamp-2 mb-3">{proj.description}</p>
+                    <h3 className="text-base font-bold text-white mb-1.5 hover:text-amber-300 transition-colors">{proj.title}</h3>
+                    <p className="text-xs text-slate-400 line-clamp-2 mb-3 leading-relaxed">{proj.description}</p>
 
                     {rec.reason && (
-                      <p className="text-3xs text-amber-800 bg-amber-50/70 border border-amber-100 p-2 rounded-lg mb-3 line-clamp-2">
-                        <strong>Why:</strong> {rec.reason}
+                      <p className="text-3xs text-amber-300 bg-amber-400/10 border border-amber-400/20 p-2.5 rounded-lg mb-3 line-clamp-2 leading-relaxed">
+                        <strong className="text-amber-200">Why:</strong> {rec.reason}
                       </p>
                     )}
 
@@ -788,7 +835,7 @@ export default function Dashboard() {
                   </div>
 
                   <Link to={`/student/projects/${proj._id}`}>
-                    <Button variant="secondary" size="sm" className="w-full justify-center">
+                    <Button variant="secondary" size="sm" className="w-full justify-center bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/10">
                       View Blueprint
                     </Button>
                   </Link>
@@ -797,7 +844,7 @@ export default function Dashboard() {
             })
           ) : (
             fallbackProjects.slice(0, 3).map((proj) => (
-              <Card key={proj.id} hover padding="md" className="flex flex-col justify-between">
+              <Card key={proj.id} hover padding="md" className="flex flex-col justify-between bg-[#0A0D15]/90 border border-white/[0.08] hover:border-amber-400/40 p-5 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <Badge
@@ -806,10 +853,10 @@ export default function Dashboard() {
                     >
                       {proj.difficulty}
                     </Badge>
-                    <span className="text-xs text-slate-400 font-medium">{proj.estimatedHours}</span>
+                    <span className="text-xs text-slate-400 font-medium font-mono">{proj.estimatedHours}</span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1.5">{proj.title}</h3>
-                  <p className="text-xs text-slate-500 line-clamp-2 mb-3">{proj.description}</p>
+                  <h3 className="text-base font-bold text-white mb-1.5 hover:text-amber-300 transition-colors">{proj.title}</h3>
+                  <p className="text-xs text-slate-400 line-clamp-2 mb-3 leading-relaxed">{proj.description}</p>
                   <div className="flex flex-wrap gap-1 mb-4">
                     {proj.skills.slice(0, 3).map((s) => (
                       <Badge key={s} variant="slate" size="sm">
@@ -820,7 +867,7 @@ export default function Dashboard() {
                 </div>
 
                 <Link to="/student/projects">
-                  <Button variant="secondary" size="sm" className="w-full justify-center">
+                  <Button variant="secondary" size="sm" className="w-full justify-center bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/10">
                     View Blueprint
                   </Button>
                 </Link>
@@ -835,12 +882,12 @@ export default function Dashboard() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold text-slate-900">Recommended Opportunities</h2>
-              <span className="text-3xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 border border-amber-200/60 px-2 py-0.5 rounded-md">
+              <h2 className="text-lg font-bold text-white tracking-tight">Recommended Opportunities</h2>
+              <span className="text-3xs font-bold uppercase tracking-wider text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full">
                 Live Drives
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-400 mt-1">
               Targeted internships and fresher roles matching your verified skills and learning roadmap.
             </p>
           </div>
@@ -848,17 +895,17 @@ export default function Dashboard() {
           <div className="flex items-center gap-2">
             {/* Tracking Summary Badges */}
             <div className="flex items-center gap-1.5 text-xs mr-2">
-              <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium">
-                Saved: <strong className="text-slate-900">{opportunitySummary.savedCount}</strong>
+              <span className="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-slate-300 font-medium">
+                Saved: <strong className="text-white font-mono">{opportunitySummary.savedCount}</strong>
               </span>
-              <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-medium border border-emerald-100">
-                Applied: <strong className="text-emerald-800">{opportunitySummary.appliedCount}</strong>
+              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-medium border border-emerald-500/30">
+                Applied: <strong className="text-emerald-200 font-mono">{opportunitySummary.appliedCount}</strong>
               </span>
             </div>
 
             <Link
               to="/student/opportunities"
-              className="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1 transition-colors"
+              className="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 transition-colors"
             >
               <span>Explore All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -869,39 +916,39 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {recommendedOpportunities.length > 0 ? (
             recommendedOpportunities.map((opp) => (
-              <Card key={opp._id} hover padding="md" className="flex flex-col justify-between">
+              <Card key={opp._id} hover padding="md" className="flex flex-col justify-between bg-[#0A0D15]/90 border border-white/[0.08] hover:border-amber-400/40 p-5 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
                 <div>
-                  <div className="flex items-center justify-between mb-2.5">
+                  <div className="flex items-center justify-between mb-3">
                     <span className={`text-3xs font-bold px-2 py-0.5 rounded-md ${
                       opp.type === 'Internship'
-                        ? 'bg-sky-50 text-sky-700 border border-sky-200'
-                        : 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                        ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
+                        : 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/30'
                     }`}>
                       {opp.type}
                     </span>
 
-                    <span className="text-3xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md flex items-center gap-1 border border-amber-200/60">
-                      <Sparkles className="w-2.5 h-2.5 text-amber-500" />
+                    <span className="text-3xs font-bold text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-md flex items-center gap-1 border border-amber-400/30">
+                      <Sparkles className="w-2.5 h-2.5 text-amber-400" />
                       Score: {opp.relevanceScore}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 mb-1 line-clamp-1">{opp.title}</h3>
-                  <div className="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                    <span className="font-medium text-slate-700">{opp.company}</span>
+                  <h3 className="text-base font-bold text-white mb-1 line-clamp-1 hover:text-amber-300 transition-colors">{opp.title}</h3>
+                  <div className="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                    <span className="font-medium text-slate-300">{opp.company}</span>
                     <span>•</span>
                     <span>{opp.mode}</span>
                   </div>
 
                   {(opp.stipend || opp.salary) && (
-                    <div className="text-xs font-semibold text-emerald-600 mb-2.5">
+                    <div className="text-xs font-semibold text-emerald-400 mb-2.5 font-mono">
                       {opp.stipend || opp.salary}
                     </div>
                   )}
 
                   {opp.reason && (
-                    <p className="text-3xs text-amber-900 bg-amber-50/80 border border-amber-200/60 p-2 rounded-lg mb-3 line-clamp-2">
-                      <strong>Why:</strong> {opp.reason}
+                    <p className="text-3xs text-amber-300 bg-amber-400/10 border border-amber-400/20 p-2.5 rounded-lg mb-3 line-clamp-2 leading-relaxed">
+                      <strong className="text-amber-200">Why:</strong> {opp.reason}
                     </p>
                   )}
 
@@ -915,14 +962,14 @@ export default function Dashboard() {
                 </div>
 
                 <Link to={`/student/opportunities/${opp._id}`}>
-                  <Button variant="secondary" size="sm" className="w-full justify-center">
+                  <Button variant="secondary" size="sm" className="w-full justify-center bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/10">
                     View Details
                   </Button>
                 </Link>
               </Card>
             ))
           ) : (
-            <div className="col-span-3 text-center py-8 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-500">
+            <div className="col-span-3 text-center py-8 bg-white/[0.03] rounded-2xl border border-white/[0.08] text-xs text-slate-400">
               Select a target career to see customized placement and internship drives.
             </div>
           )}

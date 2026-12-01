@@ -145,9 +145,11 @@ const learningRoadmapSchema = new mongoose.Schema(
 learningRoadmapSchema.methods.recalculateProgress = function () {
   let total = 0;
   let completed = 0;
+  let inProgress = 0;
 
   this.skills.forEach((skillGroup) => {
     let skillCompleted = 0;
+    let skillInProgress = 0;
     const skillTotal = skillGroup.topics.length;
 
     skillGroup.topics.forEach((t) => {
@@ -155,6 +157,9 @@ learningRoadmapSchema.methods.recalculateProgress = function () {
       if (t.status === 'Completed') {
         completed += 1;
         skillCompleted += 1;
+      } else if (t.status === 'In Progress') {
+        inProgress += 1;
+        skillInProgress += 1;
       }
     });
 
@@ -162,7 +167,7 @@ learningRoadmapSchema.methods.recalculateProgress = function () {
     if (skillTotal > 0) {
       if (skillCompleted === skillTotal) {
         skillGroup.status = 'Completed';
-      } else if (skillCompleted > 0 || skillGroup.topics.some((t) => t.status === 'In Progress')) {
+      } else if (skillCompleted > 0 || skillInProgress > 0) {
         skillGroup.status = 'In Progress';
       } else {
         skillGroup.status = 'Not Started';
@@ -176,7 +181,7 @@ learningRoadmapSchema.methods.recalculateProgress = function () {
 
   if (total > 0 && completed === total) {
     this.status = 'Completed';
-  } else if (completed > 0 || this.skills.some((s) => s.status === 'In Progress')) {
+  } else if (completed > 0 || inProgress > 0 || this.skills.some((s) => s.status === 'In Progress')) {
     this.status = 'In Progress';
   } else {
     this.status = 'Not Started';

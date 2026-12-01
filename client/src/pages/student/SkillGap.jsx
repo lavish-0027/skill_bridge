@@ -222,71 +222,71 @@ export default function SkillGap() {
 
       {/* 2. Top Summary Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-        <Card padding="sm" className="text-center bg-white shadow-2xs">
+        <Card padding="sm" className="text-center bg-[#0A0D15]/90 border border-white/[0.08] shadow-sm rounded-2xl">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Required
           </div>
-          <div className="text-2xl font-black text-slate-900 mt-1">
+          <div className="text-2xl font-black text-white font-mono mt-1">
             {summary.totalRequiredSkills}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Core Skills</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Core Skills</div>
         </Card>
 
-        <Card padding="sm" className="text-center bg-rose-50/50 border border-rose-200/80 shadow-2xs">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-rose-700">
+        <Card padding="sm" className="text-center bg-rose-500/10 border border-rose-500/30 shadow-sm rounded-2xl">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-rose-400">
             Need Action
           </div>
-          <div className="text-2xl font-black text-rose-800 mt-1">
+          <div className="text-2xl font-black text-rose-300 font-mono mt-1">
             {summary.skillsNeedingImprovement}
           </div>
-          <div className="text-[10px] text-rose-600 mt-0.5">Gaps Detected</div>
+          <div className="text-[10px] text-rose-400/80 mt-0.5">Gaps Detected</div>
         </Card>
 
-        <Card padding="sm" className="text-center bg-rose-50/30 border border-rose-100">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-rose-600">
+        <Card padding="sm" className="text-center bg-rose-500/[0.06] border border-rose-500/20 rounded-2xl">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-rose-400">
             High Priority
           </div>
-          <div className="text-2xl font-black text-rose-700 mt-1">
+          <div className="text-2xl font-black text-rose-300 font-mono mt-1">
             {summary.highPriority}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">&lt; 50% Score</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">&lt; 50% Score</div>
         </Card>
 
-        <Card padding="sm" className="text-center bg-amber-50/30 border border-amber-100">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+        <Card padding="sm" className="text-center bg-amber-500/[0.06] border border-amber-500/20 rounded-2xl">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400">
             Medium Priority
           </div>
-          <div className="text-2xl font-black text-amber-800 mt-1">
+          <div className="text-2xl font-black text-amber-300 font-mono mt-1">
             {summary.mediumPriority}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">50–69% Score</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">50–69% Score</div>
         </Card>
 
-        <Card padding="sm" className="text-center bg-blue-50/30 border border-blue-100">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-blue-700">
+        <Card padding="sm" className="text-center bg-cyan-500/[0.06] border border-cyan-500/20 rounded-2xl">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-cyan-400">
             Low Priority
           </div>
-          <div className="text-2xl font-black text-blue-800 mt-1">
+          <div className="text-2xl font-black text-cyan-300 font-mono mt-1">
             {summary.lowPriority}
           </div>
-          <div className="text-[10px] text-slate-500 mt-0.5">70–79% Score</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">70–79% Score</div>
         </Card>
 
-        <Card padding="sm" className="text-center bg-emerald-50/40 border border-emerald-200/80">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+        <Card padding="sm" className="text-center bg-emerald-500/10 border border-emerald-500/30 rounded-2xl">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
             Benchmark Ready
           </div>
-          <div className="text-2xl font-black text-emerald-800 mt-1">
+          <div className="text-2xl font-black text-emerald-300 font-mono mt-1">
             {summary.noGap}
           </div>
-          <div className="text-[10px] text-emerald-600 mt-0.5">&ge; 80% Score</div>
+          <div className="text-[10px] text-emerald-400/80 mt-0.5">&ge; 80% Score</div>
         </Card>
       </div>
 
       {/* 3. Priority Filter Pills */}
       <div className="flex items-center justify-between flex-wrap gap-3 pt-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-          <Filter className="w-3.5 h-3.5" />
+        <div className="flex items-center gap-2 text-xs font-semibold text-slate-400">
+          <Filter className="w-3.5 h-3.5 text-amber-400" />
           <span>Filter by Priority:</span>
         </div>
 
@@ -307,16 +307,16 @@ export default function SkillGap() {
                 key={tab.value}
                 type="button"
                 onClick={() => setSelectedFilter(tab.value)}
-                className={`text-xs px-3 py-1.5 rounded-xl font-semibold transition-all inline-flex items-center gap-1.5 ${
+                className={`text-xs px-3.5 py-1.5 rounded-xl font-semibold transition-all inline-flex items-center gap-1.5 ${
                   isSelected
-                    ? 'bg-brand-600 text-white shadow-xs'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                    ? 'bg-amber-400 text-slate-950 font-bold shadow-[0_0_15px_rgba(245,158,11,0.4)]'
+                    : 'bg-white/[0.04] text-slate-300 border border-white/[0.08] hover:bg-white/[0.08] hover:text-white'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    isSelected ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-500'
+                    isSelected ? 'bg-slate-950 text-amber-400 font-bold' : 'bg-white/[0.08] text-slate-400'
                   }`}
                 >
                   {tab.count}
@@ -337,19 +337,19 @@ export default function SkillGap() {
             <Card
               key={item.skill.id}
               padding="md"
-              className={`space-y-3.5 border-l-4 ${getBorderColor(item.priority)} bg-white`}
+              className={`space-y-3.5 border-l-4 ${getBorderColor(item.priority)} bg-[#0A0D15]/90 border border-white/[0.08] rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)]`}
             >
               {/* Card Header: Skill Name, Category, Priority Badge */}
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-base font-bold text-slate-900">{item.skill.name}</h3>
+                    <h3 className="text-base font-bold text-white tracking-tight">{item.skill.name}</h3>
                     <Badge variant="slate" size="sm">
                       {item.skill.category}
                     </Badge>
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
-                    Industry Demand: <span className="font-semibold text-slate-600">{item.skill.demand}</span>
+                  <div className="text-[11px] text-slate-400 mt-1">
+                    Industry Demand: <span className="font-semibold text-amber-400">{item.skill.demand}</span>
                   </div>
                 </div>
 
@@ -357,28 +357,28 @@ export default function SkillGap() {
               </div>
 
               {/* Levels & Score Breakdown Grid */}
-              <div className="grid grid-cols-3 gap-2 text-xs bg-slate-50/80 p-2.5 rounded-xl border border-slate-100">
+              <div className="grid grid-cols-3 gap-2 text-xs bg-white/[0.03] p-3 rounded-xl border border-white/[0.06]">
                 <div>
                   <span className="text-slate-400 block text-[10px] uppercase font-bold">Target Hiring</span>
-                  <span className="font-bold text-slate-800">{item.requiredLevel}</span>
+                  <span className="font-bold text-white">{item.requiredLevel}</span>
                 </div>
                 <div>
                   <span className="text-slate-400 block text-[10px] uppercase font-bold">Evaluated</span>
-                  <span className={`font-bold ${isNoGap ? 'text-emerald-700' : 'text-amber-700'}`}>
+                  <span className={`font-bold ${isNoGap ? 'text-emerald-400' : 'text-amber-400'}`}>
                     {item.currentLevel}
                   </span>
                 </div>
                 <div>
                   <span className="text-slate-400 block text-[10px] uppercase font-bold">Self-Reported</span>
-                  <span className="font-semibold text-slate-600">{item.selfReportedLevel}</span>
+                  <span className="font-semibold text-slate-300">{item.selfReportedLevel}</span>
                 </div>
               </div>
 
               {/* Progress Bar of Verified Score */}
               <div className="space-y-1.5">
-                <div className="flex justify-between text-xs font-semibold text-slate-600">
+                <div className="flex justify-between text-xs font-semibold text-slate-300">
                   <span>Diagnostic Benchmark</span>
-                  <span className="font-bold text-slate-900">
+                  <span className="font-bold text-amber-400 font-mono">
                     {hasScore ? `${item.assessmentPercentage}%` : 'Not Assessed'}
                   </span>
                 </div>
@@ -390,26 +390,26 @@ export default function SkillGap() {
                     height="sm"
                   />
                 ) : (
-                  <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
-                    <div className="h-full bg-slate-300 w-1/4 rounded-full" />
+                  <div className="h-1.5 w-full bg-white/[0.08] rounded-full overflow-hidden">
+                    <div className="h-full bg-slate-500 w-1/4 rounded-full" />
                   </div>
                 )}
               </div>
 
               {/* Recommendation Callout */}
               <div
-                className={`p-3 rounded-xl text-xs leading-relaxed flex items-start gap-2 border ${
+                className={`p-3 rounded-xl text-xs leading-relaxed flex items-start gap-2.5 border ${
                   isNoGap
-                    ? 'bg-emerald-50/60 border-emerald-100 text-emerald-900'
+                    ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-200'
                     : item.priority === 'High'
-                    ? 'bg-rose-50/60 border-rose-100 text-rose-900'
-                    : 'bg-amber-50/60 border-amber-100 text-amber-900'
+                    ? 'bg-rose-500/10 border-rose-500/25 text-rose-200'
+                    : 'bg-amber-500/10 border-amber-500/25 text-amber-200'
                 }`}
               >
                 {isNoGap ? (
-                  <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
                 ) : (
-                  <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
                 )}
                 <div>
                   <span className="font-bold">Next Action: </span>
@@ -422,24 +422,24 @@ export default function SkillGap() {
       </div>
 
       {filteredSkills.length === 0 && (
-        <Card padding="lg" className="text-center py-8 text-slate-500">
+        <Card padding="lg" className="text-center py-8 text-slate-400 bg-[#0A0D15]/80 border border-white/[0.08]">
           <Info className="w-8 h-8 text-slate-400 mx-auto mb-2" />
           <p className="text-sm font-semibold">No skills found under the "{selectedFilter}" filter.</p>
         </Card>
       )}
 
       {/* 5. Next Step: Learning Roadmap Teaser Card */}
-      <Card padding="lg" className="bg-gradient-to-r from-brand-50/50 via-white to-indigo-50/30 border-brand-200 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+      <div className="p-6 rounded-2xl bg-gradient-to-r from-indigo-950/40 via-[#0A0D15] to-purple-950/30 border border-indigo-500/30 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.5)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-4 h-4" />
               <span>Next Stage Preview</span>
             </div>
-            <h3 className="text-lg font-bold text-slate-900">
+            <h3 className="text-lg font-bold text-white tracking-tight">
               Personalized Learning Roadmap
             </h3>
-            <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
+            <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
               Based on these verified skill gaps ({summary.skillsNeedingImprovement} skills requiring improvement), SkillBridge will generate a sequential, module-by-module learning path tailored to your campus placement timeline.
             </p>
           </div>
@@ -450,11 +450,12 @@ export default function SkillGap() {
             icon={ArrowRight}
             iconPosition="right"
             onClick={() => navigate('/student/roadmap')}
+            className="bg-white hover:bg-amber-300 text-slate-950 font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)]"
           >
             Preview Roadmap Blueprint
           </Button>
         </div>
-      </Card>
+      </div>
     </div>
   );
 }

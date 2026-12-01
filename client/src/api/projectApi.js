@@ -12,16 +12,14 @@ export const projectApi = {
   getProjects: async (params = {}) => {
     const query = new URLSearchParams(params).toString();
     const endpoint = query ? `/projects?${query}` : '/projects';
-    const res = await request(endpoint, { method: 'GET' });
-    return res.data;
+    return request(endpoint, { method: 'GET' });
   },
 
   /**
    * Fetch personalized project recommendations for the authenticated student.
    */
   getRecommendedProjects: async () => {
-    const res = await request('/projects/recommended', { method: 'GET' });
-    return res.data;
+    return request('/projects/recommended', { method: 'GET' });
   },
 
   /**
@@ -29,8 +27,7 @@ export const projectApi = {
    * @param {string} id - Project ObjectId
    */
   getProjectById: async (id) => {
-    const res = await request(`/projects/${id}`, { method: 'GET' });
-    return res.data;
+    return request(`/projects/${id}`, { method: 'GET' });
   },
 
   /**
@@ -41,11 +38,10 @@ export const projectApi = {
    * @param {string} notes - Optional student notes
    */
   updateProjectStatus: async (projectId, status, githubRepoUrl = '', notes = '') => {
-    const res = await request(`/projects/${projectId}/status`, {
+    return request(`/projects/${projectId}/status`, {
       method: 'PUT',
-      data: { status, githubRepoUrl, notes },
+      body: JSON.stringify({ status, githubRepoUrl, notes }),
     });
-    return res.data;
   },
 };
 

@@ -166,22 +166,22 @@ export default function AssessmentResult() {
       />
 
       {/* 2. Top Summary Card: Overall Score, Tier & Statistics */}
-      <Card padding="lg" className="bg-gradient-to-br from-white via-brand-50/20 to-indigo-50/20 border-brand-100">
+      <Card padding="lg" className="bg-[#0A0D15]/90 border border-white/[0.08] rounded-2xl shadow-[0_10px_35px_rgba(0,0,0,0.5)] backdrop-blur-xl">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           {/* Big Score Gauge */}
           <div className="md:col-span-5 text-center md:text-left space-y-2">
             <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
               Overall Benchmark Score
             </div>
-            <div className="flex items-baseline justify-center md:justify-start gap-2">
-              <span className="text-5xl sm:text-6xl font-black text-slate-900 tracking-tight">
+            <div className="flex items-baseline justify-center md:justify-start gap-2.5">
+              <span className="text-5xl sm:text-6xl font-black text-white tracking-tight">
                 {result.percentage}%
               </span>
               <Badge variant={getPerformanceBadgeVariant(result.performance)} size="lg">
                 {result.performance}
               </Badge>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed pt-1">
+            <p className="text-xs text-slate-400 leading-relaxed pt-1">
               {result.percentage >= 80
                 ? 'Excellent foundation! You meet the benchmark criteria for this career track.'
                 : result.percentage >= 60
@@ -191,30 +191,30 @@ export default function AssessmentResult() {
           </div>
 
           {/* Detailed Statistics Metrics */}
-          <div className="md:col-span-7 grid grid-cols-3 gap-3 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-slate-200/80 md:pl-6">
-            <div className="p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs text-center">
-              <div className="text-xs text-slate-500 font-medium">Total Questions</div>
-              <div className="text-2xl font-extrabold text-slate-900 mt-1">
+          <div className="md:col-span-7 grid grid-cols-3 gap-3 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-white/[0.08] md:pl-6">
+            <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-center">
+              <div className="text-xs text-slate-400 font-medium">Total Questions</div>
+              <div className="text-2xl font-extrabold text-white font-mono mt-1">
                 {result.totalQuestions}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-center">
-              <div className="text-xs text-emerald-700 font-semibold flex items-center justify-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-center">
+              <div className="text-xs text-emerald-400 font-semibold flex items-center justify-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 Correct
               </div>
-              <div className="text-2xl font-extrabold text-emerald-800 mt-1">
+              <div className="text-2xl font-extrabold text-emerald-300 font-mono mt-1">
                 {result.correctAnswers}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200/80 text-center">
-              <div className="text-xs text-rose-700 font-semibold flex items-center justify-center gap-1">
-                <XCircle className="w-3.5 h-3.5 text-rose-600" />
+            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-center">
+              <div className="text-xs text-rose-400 font-semibold flex items-center justify-center gap-1">
+                <XCircle className="w-3.5 h-3.5 text-rose-400" />
                 Incorrect
               </div>
-              <div className="text-2xl font-extrabold text-rose-800 mt-1">
+              <div className="text-2xl font-extrabold text-rose-300 font-mono mt-1">
                 {incorrectCount}
               </div>
             </div>
@@ -226,12 +226,12 @@ export default function AssessmentResult() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">Skill-Wise Performance</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-lg font-bold text-white tracking-tight">Skill-Wise Performance</h2>
+            <p className="text-xs text-slate-400">
               Granular breakdown of your strengths and focal areas across tested technical competencies
             </p>
           </div>
-          <span className="text-xs font-semibold text-slate-400">
+          <span className="text-xs font-semibold text-amber-400">
             {result.skillResults?.length || 0} Skills Evaluated
           </span>
         </div>
@@ -242,10 +242,10 @@ export default function AssessmentResult() {
             const isAverage = sr.percentage >= 60 && sr.percentage < 80;
 
             return (
-              <Card key={idx} padding="md" className="space-y-3">
+              <Card key={idx} padding="md" className="space-y-3 bg-[#0A0D15]/80 border border-white/[0.08] hover:border-amber-400/30 transition-all rounded-xl">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900">{sr.skillName}</h3>
+                    <h3 className="text-sm font-bold text-white">{sr.skillName}</h3>
                     <p className="text-[11px] text-slate-400">
                       {sr.correctAnswers} of {sr.totalQuestions} questions correct
                     </p>
@@ -259,9 +259,9 @@ export default function AssessmentResult() {
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex justify-between text-xs font-bold text-slate-700">
+                  <div className="flex justify-between text-xs font-bold text-slate-300">
                     <span>Proficiency Score</span>
-                    <span>{sr.percentage}%</span>
+                    <span className="text-amber-400 font-mono">{sr.percentage}%</span>
                   </div>
                   <ProgressBar
                     value={sr.percentage}
@@ -280,15 +280,15 @@ export default function AssessmentResult() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-slate-900">Answer Review & Explanations</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="text-lg font-bold text-white tracking-tight">Answer Review & Explanations</h2>
+              <p className="text-xs text-slate-400">
                 Study the underlying concepts to understand why answers were correct or incorrect
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowAllExplanations((prev) => !prev)}
-              className="text-xs font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1"
+              className="text-xs font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1"
             >
               <span>{showAllExplanations ? 'Collapse All' : 'Expand All'}</span>
               {showAllExplanations ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -301,34 +301,34 @@ export default function AssessmentResult() {
                 <Card
                   key={item.questionId || idx}
                   padding="md"
-                  className={`space-y-3.5 border-l-4 ${
+                  className={`space-y-3.5 border-l-4 bg-[#0A0D15]/90 border border-white/[0.08] rounded-xl ${
                     item.isCorrect ? 'border-l-emerald-500' : 'border-l-rose-500'
                   }`}
                 >
                   {/* Top metadata */}
                   <div className="flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-400">Q{idx + 1}.</span>
+                      <span className="font-bold text-amber-400 font-mono">Q{idx + 1}.</span>
                       {item.skill && (
                         <Badge variant="slate" size="sm">
                           {item.skill.name}
                         </Badge>
                       )}
-                      <span className="text-slate-400">·</span>
-                      <span className="text-slate-500 font-medium capitalize">
+                      <span className="text-slate-500">·</span>
+                      <span className="text-slate-400 font-medium capitalize">
                         {item.difficulty}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-1.5 font-bold">
                       {item.isCorrect ? (
-                        <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full inline-flex items-center gap-1 text-[11px]">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                        <span className="text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full inline-flex items-center gap-1 text-[11px]">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                           Correct (+1)
                         </span>
                       ) : (
-                        <span className="text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full inline-flex items-center gap-1 text-[11px]">
-                          <XCircle className="w-3 h-3 text-rose-600" />
+                        <span className="text-rose-300 bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 rounded-full inline-flex items-center gap-1 text-[11px]">
+                          <XCircle className="w-3 h-3 text-rose-400" />
                           Incorrect (0)
                         </span>
                       )}
@@ -336,7 +336,7 @@ export default function AssessmentResult() {
                   </div>
 
                   {/* Question Text */}
-                  <h4 className="text-sm font-bold text-slate-900 leading-snug">
+                  <h4 className="text-sm font-bold text-white leading-snug">
                     {item.question}
                   </h4>
 
@@ -345,8 +345,8 @@ export default function AssessmentResult() {
                     <div
                       className={`p-3 rounded-xl border ${
                         item.isCorrect
-                          ? 'bg-emerald-50/50 border-emerald-200 text-emerald-900'
-                          : 'bg-rose-50/50 border-rose-200 text-rose-900'
+                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
+                          : 'bg-rose-500/10 border-rose-500/30 text-rose-200'
                       }`}
                     >
                       <div className="font-bold text-[11px] uppercase tracking-wider mb-1 opacity-75">
@@ -357,11 +357,11 @@ export default function AssessmentResult() {
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900">
+                    <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white">
                       <div className="font-bold text-[11px] uppercase tracking-wider text-slate-400 mb-1">
                         Correct Answer
                       </div>
-                      <div className="font-semibold text-slate-800">
+                      <div className="font-semibold text-emerald-400">
                         {item.correctAnswer}
                       </div>
                     </div>
@@ -369,10 +369,10 @@ export default function AssessmentResult() {
 
                   {/* Explanation Callout */}
                   {item.explanation && (
-                    <div className="p-3 rounded-xl bg-blue-50/50 border border-blue-100 text-xs text-slate-700 flex items-start gap-2.5">
-                      <HelpCircle className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
+                    <div className="p-3 rounded-xl bg-amber-400/10 border border-amber-400/20 text-xs text-slate-300 flex items-start gap-2.5">
+                      <HelpCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
                       <div className="leading-relaxed">
-                        <span className="font-bold text-blue-900">Why? </span>
+                        <span className="font-bold text-amber-300">Why? </span>
                         {item.explanation}
                       </div>
                     </div>

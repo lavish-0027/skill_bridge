@@ -18,11 +18,11 @@ export default function Button({
   };
 
   const variantStyles = {
-    primary: "bg-brand-600 hover:bg-brand-700 text-white shadow-sm hover:shadow focus:ring-brand-500 active:scale-[0.98]",
-    secondary: "bg-white dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 shadow-sm focus:ring-slate-300 dark:focus:ring-slate-700 active:scale-[0.98]",
-    outline: "border-2 border-brand-600 dark:border-brand-500 text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/40 focus:ring-brand-500 active:scale-[0.98]",
-    ghost: "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 focus:ring-slate-300 dark:focus:ring-slate-700",
-    dark: "bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white shadow focus:ring-slate-700 active:scale-[0.98]",
+    primary: "bg-white hover:bg-amber-300 text-slate-950 font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_25px_rgba(245,158,11,0.4)] active:scale-[0.98]",
+    secondary: "bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/10 hover:border-white/20 active:scale-[0.98]",
+    outline: "border border-white/20 text-white hover:bg-white/[0.08] hover:border-amber-400/40 active:scale-[0.98]",
+    ghost: "text-slate-400 hover:text-white hover:bg-white/[0.06] active:scale-[0.98]",
+    dark: "bg-[#0E111A] hover:bg-[#151926] text-white border border-white/10 active:scale-[0.98]",
   };
 
   return (

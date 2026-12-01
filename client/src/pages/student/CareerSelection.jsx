@@ -8,6 +8,7 @@ import Card from '../../components/common/Card';
 import { careerApi } from '../../api/careerApi';
 import { userApi } from '../../api/userApi';
 import { careers as fallbackCareers } from '../../data/careers';
+import CareerClassifierCard from '../../components/ml/CareerClassifierCard';
 
 export default function CareerSelection() {
   const [careerList, setCareerList] = useState([]);
@@ -108,15 +109,16 @@ export default function CareerSelection() {
 
       {/* Success alert */}
       {savedSuccess && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between animate-in fade-in duration-200">
-          <div className="flex items-center gap-2">
-            <Check className="w-5 h-5 text-emerald-600 flex-shrink-0" />
-            <span>Target role successfully updated to <strong>{selectedRoleTitle}</strong> in your database profile!</span>
+        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-center justify-between backdrop-blur-md shadow-lg animate-in fade-in duration-200">
+          <div className="flex items-center gap-3">
+            <Check className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+            <span>Target role successfully updated to <strong className="text-white">{selectedRoleTitle}</strong> in your database profile!</span>
           </div>
           <Button
             variant="primary"
             size="sm"
             onClick={() => navigate('/student/dashboard')}
+            className="bg-white hover:bg-amber-300 text-slate-950 font-bold"
           >
             Go to Dashboard
           </Button>
@@ -125,17 +127,25 @@ export default function CareerSelection() {
 
       {/* Error alert */}
       {errorMessage && (
-        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 flex-shrink-0 text-amber-600" />
+        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-center gap-2.5 backdrop-blur-md">
+          <AlertCircle className="w-4 h-4 flex-shrink-0 text-amber-400" />
           <span>{errorMessage}</span>
         </div>
       )}
 
+      {/* Feature 3: Machine Learning Career Track Classifier (KNN & Naive Bayes) */}
+      <CareerClassifierCard
+        careerList={careerList}
+        currentSelectedId={selectedRoleId}
+        currentSelectedTitle={selectedRoleTitle}
+        onSelectCareer={handleSelectRole}
+      />
+
       {/* Loading state */}
       {loading ? (
         <div className="py-20 text-center flex flex-col items-center justify-center space-y-3">
-          <div className="w-10 h-10 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin" />
-          <span className="text-sm font-semibold text-slate-600">
+          <div className="w-10 h-10 border-4 border-amber-400/20 border-t-amber-400 rounded-full animate-spin" />
+          <span className="text-sm font-semibold text-slate-400">
             Loading career pathways from SkillBridge API...
           </span>
         </div>
@@ -157,15 +167,15 @@ export default function CareerSelection() {
                 key={careerId}
                 hover
                 padding="lg"
-                className={`flex flex-col justify-between transition-all ${
+                className={`flex flex-col justify-between transition-all duration-300 rounded-2xl ${
                   isSelected
-                    ? 'border-brand-600 ring-2 ring-brand-500/20 bg-brand-50/20 shadow-md'
-                    : 'border-slate-200/80 hover:border-slate-300'
+                    ? 'border-amber-400/50 bg-[#0E1322] ring-1 ring-amber-400/30 shadow-[0_0_30px_rgba(245,158,11,0.18)]'
+                    : 'border-white/[0.08] hover:border-amber-400/30 bg-[#0A0D15]/90'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
                       {career.category}
                     </span>
                     {isSelected ? (
@@ -179,16 +189,16 @@ export default function CareerSelection() {
                     )}
                   </div>
 
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">
+                  <h3 className="text-xl font-bold text-white mb-2 tracking-tight">
                     {career.title}
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                  <p className="text-sm text-slate-400 leading-relaxed mb-4">
                     {career.description}
                   </p>
 
-                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 mb-5 flex justify-between items-center text-xs">
-                    <span className="text-slate-500">Fresher Bracket:</span>
-                    <span className="font-extrabold text-slate-900">{career.avgSalary}</span>
+                  <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] mb-5 flex justify-between items-center text-xs">
+                    <span className="text-slate-400">Fresher Bracket:</span>
+                    <span className="font-mono font-bold text-emerald-400">{career.avgSalary}</span>
                   </div>
 
                   <div>
@@ -205,11 +215,15 @@ export default function CareerSelection() {
                   </div>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-slate-100">
+                <div className="pt-6 mt-6 border-t border-white/[0.08]">
                   <Button
                     variant={isSelected ? 'primary' : 'secondary'}
                     size="sm"
-                    className="w-full justify-center"
+                    className={`w-full justify-center ${
+                      isSelected
+                        ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold shadow-[0_0_20px_rgba(245,158,11,0.4)]'
+                        : 'bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/10'
+                    }`}
                     disabled={isSavingThis}
                     icon={isSelected ? Check : undefined}
                     onClick={() => handleSelectRole(career)}

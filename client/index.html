@@ -10,20 +10,26 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Force clean Light Mode -->
+    <!-- Theme Initialization (Default to Dark for Luxury SaaS Experience) -->
     <script>
       (function() {
         try {
-          localStorage.setItem('skillbridge_theme', 'light');
-          document.documentElement.classList.remove('dark');
-          document.documentElement.style.colorScheme = 'light';
+          // Upgrade any legacy 'light' preference to 'dark'
+          let savedTheme = localStorage.getItem('skillbridge_theme');
+          if (!savedTheme || savedTheme === 'light') {
+            savedTheme = 'dark';
+            localStorage.setItem('skillbridge_theme', 'dark');
+          }
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+          document.documentElement.style.colorScheme = 'dark';
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-600 selection:text-white">
+  <body class="bg-[#07090E] text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 min-h-screen">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:5000/api';
+const BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 /**
  * Robust API Client wrapper
@@ -13,14 +13,21 @@ export async function request(endpoint, options = {}) {
     ...options.headers,
   };
 
+  // Handle both fetch 'body' and Axios-style 'data'
+  let body = options.body;
+  if (!body && options.data !== undefined) {
+    body = typeof options.data === 'string' ? options.data : JSON.stringify(options.data);
+  }
+
   // When submitting FormData (multipart), let the browser set boundary automatically
-  if (options.body instanceof FormData) {
+  if (body instanceof FormData) {
     delete headers['Content-Type'];
   }
 
   const config = {
     ...options,
     headers,
+    body,
   };
 
   try {

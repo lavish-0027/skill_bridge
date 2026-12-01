@@ -3,6 +3,7 @@ import { Outlet, Link } from 'react-router-dom';
 import { Menu, Bell, ShieldCheck, User } from 'lucide-react';
 import StudentSidebar from '../components/layout/StudentSidebar';
 import ThemeToggle from '../components/common/ThemeToggle';
+import FloatingAIChatbot from '../components/chat/FloatingAIChatbot';
 import { useAuth } from '../context/AuthContext';
 
 export default function StudentLayout() {
@@ -25,7 +26,15 @@ export default function StudentLayout() {
   const initials = getInitials(studentName);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex">
+    <div className="min-h-screen bg-[#07090E] text-slate-100 flex relative selection:bg-amber-400 selection:text-black">
+      {/* Ambient workspace top aurora glow */}
+      <div 
+        className="fixed top-0 right-1/4 w-[600px] h-[300px] rounded-full blur-[140px] pointer-events-none -z-0 opacity-40"
+        style={{
+          background: 'radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, rgba(99, 102, 241, 0.15) 50%, transparent 80%)',
+        }}
+      />
+
       {/* Student Sidebar */}
       <StudentSidebar
         mobileOpen={mobileMenuOpen}
@@ -33,21 +42,21 @@ export default function StudentLayout() {
       />
 
       {/* Main Workspace Area */}
-      <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <div className="flex-1 lg:pl-64 flex flex-col min-w-0 relative z-10">
         {/* Top Header Bar */}
-        <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+        <header className="sticky top-0 z-20 bg-[#07090E]/85 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              className="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
               aria-label="Open sidebar menu"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
+            <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-400">
               <span>Student Workspace</span>
-              <span>/</span>
-              <span className="text-slate-900 font-semibold">{studentBranch}</span>
+              <span className="text-slate-600">/</span>
+              <span className="text-amber-400 font-semibold">{studentBranch}</span>
             </div>
           </div>
 
@@ -55,31 +64,31 @@ export default function StudentLayout() {
             {/* Quick Link to Admin Console */}
             <Link
               to="/admin/dashboard"
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-300 hover:text-white transition-all shadow-sm"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
+              <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
               <span>Admin Demo</span>
             </Link>
 
-            {/* Notification Bell (UI Only) */}
+            {/* Notification Bell */}
             <button
-              onClick={() => alert('Notifications module will be activated in later stages.')}
-              className="relative p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors"
+              onClick={() => alert('All placement notifications are up to date.')}
+              className="relative p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-slate-400 hover:text-white transition-colors"
               aria-label="Notifications"
             >
               <Bell className="w-4 h-4" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-brand-600 rounded-full" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-400 rounded-full animate-pulse" />
             </button>
 
             {/* User Profile Pill */}
             <Link
               to="/student/profile"
-              className="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full border border-slate-200 hover:border-brand-300 transition-colors bg-white shadow-2xs"
+              className="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full border border-white/10 hover:border-amber-400/40 transition-all bg-white/[0.04] hover:bg-white/[0.08] shadow-sm"
             >
-              <div className="w-7 h-7 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center text-xs">
+              <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-400 via-orange-500 to-indigo-600 text-slate-950 font-bold flex items-center justify-center text-xs shadow-sm">
                 {initials}
               </div>
-              <span className="hidden sm:inline text-xs font-semibold text-slate-700">
+              <span className="hidden sm:inline text-xs font-semibold text-slate-200">
                 {studentName}
               </span>
             </Link>
@@ -91,6 +100,9 @@ export default function StudentLayout() {
           <Outlet />
         </main>
       </div>
+
+      {/* Persistent Floating AI Chatbot Mentor */}
+      <FloatingAIChatbot />
     </div>
   );
 }

@@ -21,6 +21,7 @@ import Badge from '../../components/common/Badge';
 import Card from '../../components/common/Card';
 import ProgressBar from '../../components/common/ProgressBar';
 import resumeApi from '../../api/resumeApi';
+import ResumeSemanticMatcherCard from '../../components/ml/ResumeSemanticMatcherCard';
 
 export default function ResumeAnalyzer() {
   const [analysis, setAnalysis] = useState(null);
@@ -165,8 +166,8 @@ export default function ResumeAnalyzer() {
       {/* Loading Skeleton */}
       {loading ? (
         <Card padding="lg" className="text-center py-16">
-          <RefreshCw className="w-8 h-8 text-brand-600 animate-spin mx-auto mb-3" />
-          <p className="text-sm text-slate-500">Loading previous resume analysis...</p>
+          <RefreshCw className="w-8 h-8 text-amber-400 animate-spin mx-auto mb-3" />
+          <p className="text-sm text-slate-400">Loading previous resume analysis...</p>
         </Card>
       ) : !analysis ? (
         /* Real Upload Dropzone */
@@ -174,8 +175,8 @@ export default function ResumeAnalyzer() {
           padding="lg"
           className={`border-2 border-dashed transition-all text-center p-12 relative ${
             dragActive
-              ? 'border-brand-500 bg-brand-50/50 scale-[1.01]'
-              : 'border-slate-300 bg-slate-50/60 hover:border-slate-400 hover:bg-slate-100/50'
+              ? 'border-amber-400 bg-amber-400/10 scale-[1.01]'
+              : 'border-white/10 bg-white/[0.02] hover:border-amber-400/40 hover:bg-white/[0.04]'
           }`}
           onDragEnter={handleDrag}
           onDragOver={handleDrag}
@@ -194,23 +195,23 @@ export default function ResumeAnalyzer() {
 
           {analyzing ? (
             <div className="py-8 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto animate-pulse">
+              <div className="w-16 h-16 rounded-full bg-amber-400/10 text-amber-400 flex items-center justify-center mx-auto animate-pulse">
                 <Sparkles className="w-8 h-8 animate-spin" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">Extracting & Analyzing Resume...</h3>
-              <p className="text-xs text-slate-500 max-w-md mx-auto">
+              <h3 className="text-lg font-bold text-white">Extracting & Analyzing Resume...</h3>
+              <p className="text-xs text-slate-400 max-w-md mx-auto">
                 Parsing text streams, evaluating section headers, detecting technical skills, and benchmarking against ATS recruitment standards.
               </p>
             </div>
           ) : (
             <>
-              <div className="w-16 h-16 rounded-2xl bg-brand-50 text-brand-600 border border-brand-200 flex items-center justify-center mx-auto mb-4 shadow-xs">
+              <div className="w-16 h-16 rounded-2xl bg-amber-400/10 text-amber-400 border border-amber-400/20 flex items-center justify-center mx-auto mb-4 shadow-xs">
                 <UploadCloud className="w-8 h-8" />
               </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-1">
+              <h3 className="text-xl font-bold text-white mb-1">
                 Upload Your PDF Resume
               </h3>
-              <p className="text-sm text-slate-500 max-w-md mx-auto mb-6">
+              <p className="text-sm text-slate-400 max-w-md mx-auto mb-6">
                 Drag and drop your text-based PDF resume here, or browse from your computer to run automated diagnostic ATS analysis.
               </p>
 
@@ -241,16 +242,16 @@ export default function ResumeAnalyzer() {
           {/* File Card Header */}
           <Card padding="md" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 text-amber-400 flex items-center justify-center font-bold">
                 <FileText className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h4 className="text-base font-bold text-slate-900">{analysis.fileName}</h4>
+                  <h4 className="text-base font-bold text-white">{analysis.fileName}</h4>
                   <Badge variant="emerald" size="xs">Parsed</Badge>
                 </div>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Size: {formatFileSize(analysis.fileSize)} · Target: <span className="text-brand-600 font-semibold">{analysis.targetCareerTitle}</span> · Analyzed on {new Date(analysis.createdAt || Date.now()).toLocaleDateString()}
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Size: {formatFileSize(analysis.fileSize)} · Target: <span className="text-amber-400 font-semibold">{analysis.targetCareerTitle}</span> · Analyzed on {new Date(analysis.createdAt || Date.now()).toLocaleDateString()}
                 </p>
               </div>
             </div>
@@ -267,38 +268,38 @@ export default function ResumeAnalyzer() {
           </Card>
 
           {/* Dynamic ATS Score Banner */}
-          <Card padding="lg" className="bg-gradient-to-r from-brand-50/70 via-white to-emerald-50/50 border-brand-100">
+          <Card padding="lg" className="bg-gradient-to-r from-amber-500/10 via-[#0E121D] to-indigo-500/10 border border-amber-400/20">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-brand-600 flex items-center gap-1.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                     <Zap className="w-3.5 h-3.5" />
                     ATS Match Rating
                   </span>
                   <span className={`px-2 py-0.5 rounded text-xs font-bold ${
                     analysis.atsScore >= 80
-                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
                       : analysis.atsScore >= 60
-                      ? 'bg-brand-50 text-brand-700 border border-brand-200'
-                      : 'bg-rose-50 text-rose-700 border border-rose-200'
+                      ? 'bg-amber-500/10 text-amber-300 border border-amber-500/30'
+                      : 'bg-rose-500/10 text-rose-300 border border-rose-500/30'
                   }`}>
                     {analysis.atsScore >= 80 ? 'Strong Candidate Alignment' : analysis.atsScore >= 60 ? 'Moderate Alignment' : 'Needs Optimization'}
                   </span>
                 </div>
-                <h3 className="text-2xl font-extrabold text-slate-900">
+                <h3 className="text-2xl font-extrabold text-white">
                   {analysis.atsScore} / 100 Overall Score
                 </h3>
-                <p className="text-xs text-slate-600 max-w-2xl leading-relaxed">
+                <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
                   {analysis.scoreSummary}
                 </p>
               </div>
 
               {/* Score Dial & Progress */}
               <div className="w-40 flex-shrink-0 text-center lg:text-right">
-                <div className="text-4xl font-extrabold text-brand-600">
+                <div className="text-4xl font-extrabold text-amber-400">
                   {analysis.atsScore}%
                 </div>
-                <div className="text-xs text-slate-500 mt-1">
+                <div className="text-xs text-slate-400 mt-1">
                   {analysis.atsScore >= 75 ? 'ATS Benchmark Met' : 'Action Required'}
                 </div>
                 <div className="mt-3">
@@ -313,34 +314,34 @@ export default function ResumeAnalyzer() {
 
             {/* Category Score Breakdown */}
             {analysis.categoryScores && (
-              <div className="mt-6 pt-6 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-                <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                  <div className="text-[11px] text-slate-500">Skills Match</div>
-                  <div className="text-sm font-bold text-slate-900 mt-0.5">
+              <div className="mt-6 pt-6 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                <div className="bg-white/[0.03] p-2.5 rounded-xl border border-white/10">
+                  <div className="text-[11px] text-slate-400">Skills Match</div>
+                  <div className="text-sm font-bold text-white mt-0.5">
                     {analysis.categoryScores.skillsMatch?.score} / {analysis.categoryScores.skillsMatch?.max}
                   </div>
                 </div>
-                <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                  <div className="text-[11px] text-slate-500">Sections Layout</div>
-                  <div className="text-sm font-bold text-slate-900 mt-0.5">
+                <div className="bg-white/[0.03] p-2.5 rounded-xl border border-white/10">
+                  <div className="text-[11px] text-slate-400">Sections Layout</div>
+                  <div className="text-sm font-bold text-white mt-0.5">
                     {analysis.categoryScores.sections?.score} / {analysis.categoryScores.sections?.max}
                   </div>
                 </div>
-                <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                  <div className="text-[11px] text-slate-500">Projects & Proof</div>
-                  <div className="text-sm font-bold text-slate-900 mt-0.5">
+                <div className="bg-white/[0.03] p-2.5 rounded-xl border border-white/10">
+                  <div className="text-[11px] text-slate-400">Projects & Proof</div>
+                  <div className="text-sm font-bold text-white mt-0.5">
                     {analysis.categoryScores.projects?.score} / {analysis.categoryScores.projects?.max}
                   </div>
                 </div>
-                <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                  <div className="text-[11px] text-slate-500">Action Verbs</div>
-                  <div className="text-sm font-bold text-slate-900 mt-0.5">
+                <div className="bg-white/[0.03] p-2.5 rounded-xl border border-white/10">
+                  <div className="text-[11px] text-slate-400">Action Verbs</div>
+                  <div className="text-sm font-bold text-white mt-0.5">
                     {analysis.categoryScores.actionVerbs?.score} / {analysis.categoryScores.actionVerbs?.max}
                   </div>
                 </div>
-                <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                  <div className="text-[11px] text-slate-500">Formatting</div>
-                  <div className="text-sm font-bold text-slate-900 mt-0.5">
+                <div className="bg-white/[0.03] p-2.5 rounded-xl border border-white/10">
+                  <div className="text-[11px] text-slate-400">Formatting</div>
+                  <div className="text-sm font-bold text-white mt-0.5">
                     {analysis.categoryScores.formatting?.score} / {analysis.categoryScores.formatting?.max}
                   </div>
                 </div>
@@ -348,16 +349,22 @@ export default function ResumeAnalyzer() {
             )}
           </Card>
 
+          {/* Feature 2: Machine Learning TF-IDF & Cosine Similarity Semantic Matcher */}
+          <ResumeSemanticMatcherCard
+            resumeText={analysis.rawText}
+            targetCareerTitle={analysis.targetCareerTitle || 'Frontend Developer'}
+          />
+
           {/* Breakdown Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Skills Detected */}
             <Card padding="md" className="space-y-4">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Code className="w-4 h-4 text-emerald-600" />
+                <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Code className="w-4 h-4 text-emerald-400" />
                   <span>Skills Detected ({analysis.detectedSkills?.length || 0})</span>
                 </h4>
-                <span className="text-xs text-slate-500">Extracted from PDF</span>
+                <span className="text-xs text-slate-400">Extracted from PDF</span>
               </div>
 
               {analysis.detectedSkills && analysis.detectedSkills.length > 0 ? (
@@ -367,30 +374,30 @@ export default function ResumeAnalyzer() {
                       key={idx}
                       className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 ${
                         s.isTargetCareerSkill
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : 'bg-slate-100 text-slate-700 border border-slate-200'
+                          ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
+                          : 'bg-white/[0.04] text-slate-300 border border-white/10'
                       }`}
                     >
                       {s.isTargetCareerSkill ? (
-                        <Check className="w-3 h-3 text-emerald-600" />
+                        <Check className="w-3 h-3 text-emerald-400" />
                       ) : null}
                       {s.name}
                     </span>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-slate-500 italic">No recognized technical skills found in resume.</p>
+                <p className="text-xs text-slate-400 italic">No recognized technical skills found in resume.</p>
               )}
             </Card>
 
             {/* Missing Keywords */}
             <Card padding="md" className="space-y-4">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-600" />
+                <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-amber-400" />
                   <span>Missing Target Keywords ({analysis.missingKeywords?.length || 0})</span>
                 </h4>
-                <span className="text-xs text-slate-500">Required by {analysis.targetCareerTitle}</span>
+                <span className="text-xs text-slate-400">Required by {analysis.targetCareerTitle}</span>
               </div>
 
               {analysis.missingKeywords && analysis.missingKeywords.length > 0 ? (
@@ -399,19 +406,19 @@ export default function ResumeAnalyzer() {
                     {analysis.missingKeywords.map((keyword, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30 flex items-center gap-1"
                       >
-                        <XCircle className="w-3 h-3 text-amber-600" />
+                        <XCircle className="w-3 h-3 text-amber-400" />
                         {keyword}
                       </span>
                     ))}
                   </div>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-400">
                     Adding these skills can significantly increase automated ATS resume screening scores.
                   </p>
                 </div>
               ) : (
-                <div className="py-4 text-center text-emerald-600 text-xs font-medium flex items-center justify-center gap-1.5">
+                <div className="py-4 text-center text-emerald-400 text-xs font-medium flex items-center justify-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
                   All core required keywords for {analysis.targetCareerTitle} detected!
                 </div>
@@ -421,8 +428,8 @@ export default function ResumeAnalyzer() {
             {/* Projects Identified */}
             <Card padding="md" className="space-y-4">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <Briefcase className="w-4 h-4 text-sky-600" />
+                <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Briefcase className="w-4 h-4 text-sky-400" />
                   <span>Projects Identified ({analysis.detectedProjects?.length || 0})</span>
                 </h4>
               </div>
@@ -430,15 +437,15 @@ export default function ResumeAnalyzer() {
               {analysis.detectedProjects && analysis.detectedProjects.length > 0 ? (
                 <div className="space-y-3">
                   {analysis.detectedProjects.map((p, idx) => (
-                    <div key={idx} className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-                      <div className="text-xs font-bold text-slate-900 flex items-center justify-between">
+                    <div key={idx} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
+                      <div className="text-xs font-bold text-white flex items-center justify-between">
                         <span>• {p.title}</span>
                       </div>
-                      <p className="text-xs text-slate-600 line-clamp-2">{p.summary}</p>
+                      <p className="text-xs text-slate-400 line-clamp-2">{p.summary}</p>
                       {p.technologies && p.technologies.length > 0 && (
                         <div className="flex flex-wrap gap-1 pt-1">
                           {p.technologies.map((t, tIdx) => (
-                            <span key={tIdx} className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                            <span key={tIdx} className="text-[10px] px-1.5 py-0.5 rounded-md bg-white/[0.04] text-slate-300 border border-white/10">
                               {t}
                             </span>
                           ))}
@@ -448,15 +455,15 @@ export default function ResumeAnalyzer() {
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-slate-500 italic">No structured project headers detected in document.</p>
+                <p className="text-xs text-slate-400 italic">No structured project headers detected in document.</p>
               )}
             </Card>
 
             {/* Education Recognized */}
             <Card padding="md" className="space-y-4">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-purple-600" />
+                <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                  <GraduationCap className="w-4 h-4 text-indigo-400" />
                   <span>Education Recognized</span>
                 </h4>
               </div>
@@ -464,10 +471,10 @@ export default function ResumeAnalyzer() {
               {analysis.detectedEducation && analysis.detectedEducation.length > 0 ? (
                 <div className="space-y-2">
                   {analysis.detectedEducation.map((edu, idx) => (
-                    <div key={idx} className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1 text-xs">
-                      <div className="font-bold text-slate-900">{edu.degree}</div>
-                      <div className="text-slate-600">{edu.institution}</div>
-                      <div className="text-slate-500 flex items-center gap-2 text-[11px]">
+                    <div key={idx} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1 text-xs">
+                      <div className="font-bold text-white">{edu.degree}</div>
+                      <div className="text-slate-300">{edu.institution}</div>
+                      <div className="text-slate-400 flex items-center gap-2 text-[11px]">
                         {edu.year && <span>{edu.year}</span>}
                         {edu.score && <span>· {edu.score}</span>}
                       </div>
@@ -475,14 +482,14 @@ export default function ResumeAnalyzer() {
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-slate-500 italic">No explicit degree or college heading parsed.</p>
+                <p className="text-xs text-slate-400 italic">No explicit degree or college heading parsed.</p>
               )}
             </Card>
 
             {/* Action Verbs Found */}
             <Card padding="md" className="space-y-4">
-              <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <Zap className="w-4 h-4 text-emerald-600" />
+              <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                <Zap className="w-4 h-4 text-amber-400" />
                 <span>Impact Action Verbs ({analysis.actionVerbs?.length || 0})</span>
               </h4>
               {analysis.actionVerbs && analysis.actionVerbs.length > 0 ? (
@@ -490,43 +497,43 @@ export default function ResumeAnalyzer() {
                   {analysis.actionVerbs.map((verb, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 rounded text-xs bg-slate-100 text-emerald-700 font-mono border border-slate-200"
+                      className="px-2 py-0.5 rounded-md text-xs bg-emerald-500/10 text-emerald-300 font-mono border border-emerald-500/30"
                     >
                       {verb}
                     </span>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-slate-500 italic">No strong action verbs identified.</p>
+                <p className="text-xs text-slate-400 italic">No strong action verbs identified.</p>
               )}
             </Card>
 
             {/* AI Enhancement Suggestions */}
-            <Card padding="md" className="space-y-4 border-brand-100 bg-brand-50/40">
-              <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-brand-600" />
+            <Card padding="md" className="space-y-4 border-amber-400/20 bg-amber-500/10">
+              <h4 className="text-sm font-bold text-amber-300 flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-amber-400" />
                 <span>AI Enhancement Suggestions</span>
               </h4>
               {analysis.suggestions && analysis.suggestions.length > 0 ? (
-                <ul className="space-y-2 text-xs text-slate-600">
+                <ul className="space-y-2 text-xs text-amber-200/90">
                   {analysis.suggestions.map((suggestion, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="text-brand-600 font-bold">•</span>
+                      <span className="text-amber-400 font-bold">•</span>
                       <span>{suggestion}</span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-slate-500 italic">No improvement suggestions at this time.</p>
+                <p className="text-xs text-amber-200/70 italic">No improvement suggestions at this time.</p>
               )}
             </Card>
           </div>
 
           {/* Strict Separation & Disclaimer Notice */}
-          <div className="p-3 rounded-lg bg-slate-100/80 border border-slate-200 flex items-center gap-3 text-xs text-slate-600">
-            <ShieldAlert className="w-4 h-4 text-brand-600 flex-shrink-0" />
+          <div className="p-3 rounded-xl bg-white/[0.02] border border-white/10 flex items-center gap-3 text-xs text-slate-400">
+            <ShieldAlert className="w-4 h-4 text-amber-400 flex-shrink-0" />
             <span>
-              <strong>Recruitment ATS Disclaimer:</strong> This score represents automated syntactic parsing, keyword density, and section layout against {analysis.targetCareerTitle} recruitment filters. It does not predict or guarantee interview selection or job placement.
+              <strong className="text-slate-300">Recruitment ATS Disclaimer:</strong> This score represents automated syntactic parsing, keyword density, and section layout against {analysis.targetCareerTitle} recruitment filters. It does not predict or guarantee interview selection or job placement.
             </span>
           </div>
         </div>

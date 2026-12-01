@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 // Auth Context & Route Guards
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { LandingModeProvider } from './context/LandingModeContext';
 import ProtectedRoute from './components/common/ProtectedRoute';
 
 // Layouts
@@ -17,6 +18,7 @@ import FeaturesPage from './pages/public/FeaturesPage';
 import CareersPage from './pages/public/CareersPage';
 import HowItWorksPage from './pages/public/HowItWorksPage';
 import AboutPage from './pages/public/AboutPage';
+import FAQPage from './pages/public/FAQPage';
 import LoginPage from './pages/public/LoginPage';
 import RegisterPage from './pages/public/RegisterPage';
 
@@ -32,6 +34,7 @@ import Projects from './pages/student/Projects';
 import ProjectDetails from './pages/student/ProjectDetails';
 import Opportunities from './pages/student/Opportunities';
 import OpportunityDetails from './pages/student/OpportunityDetails';
+import CompanyPortal from './pages/student/CompanyPortal';
 import ResumeAnalyzer from './pages/student/ResumeAnalyzer';
 import AIAssistant from './pages/student/AIAssistant';
 
@@ -48,9 +51,10 @@ import UserDetails from './pages/admin/UserDetails';
 function App() {
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
+      <LandingModeProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
             {/* 1. Public Portal Routes (with Navbar & Footer) */}
             <Route element={<PublicLayout />}>
               <Route path="/" element={<Home />} />
@@ -58,6 +62,7 @@ function App() {
               <Route path="/careers" element={<CareersPage />} />
               <Route path="/how-it-works" element={<HowItWorksPage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/faq" element={<FAQPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
             </Route>
@@ -83,6 +88,7 @@ function App() {
               <Route path="projects/:id" element={<ProjectDetails />} />
               <Route path="opportunities" element={<Opportunities />} />
               <Route path="opportunities/:id" element={<OpportunityDetails />} />
+              <Route path="opportunities/:id/portal" element={<CompanyPortal />} />
               <Route path="resume-analyzer" element={<ResumeAnalyzer />} />
               <Route path="ai-assistant" element={<AIAssistant />} />
             </Route>
@@ -112,7 +118,8 @@ function App() {
           </Routes>
         </BrowserRouter>
       </AuthProvider>
-    </ThemeProvider>
+    </LandingModeProvider>
+  </ThemeProvider>
   );
 }
 

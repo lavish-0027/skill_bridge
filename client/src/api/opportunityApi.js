@@ -53,6 +53,18 @@ export const opportunityApi = {
   },
 
   /**
+   * Submit direct application for an opportunity
+   * @param {string} id 
+   * @param {Object} applicationData 
+   */
+  applyForOpportunity: async (id, applicationData = {}) => {
+    return request(`/opportunities/${id}/apply`, {
+      method: 'POST',
+      body: JSON.stringify(applicationData),
+    });
+  },
+
+  /**
    * Get all saved and applied opportunities for logged-in student
    */
   getMyOpportunities: async () => {

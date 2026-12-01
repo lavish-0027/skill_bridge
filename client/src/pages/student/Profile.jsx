@@ -193,8 +193,8 @@ export default function Profile() {
   if (loading) {
     return (
       <div className="py-24 text-center flex flex-col items-center justify-center space-y-3">
-        <div className="w-10 h-10 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin" />
-        <span className="text-sm font-semibold text-slate-600">
+        <div className="w-10 h-10 border-4 border-amber-400 border-t-transparent rounded-full animate-spin" />
+        <span className="text-sm font-semibold text-slate-400">
           Loading your profile from MongoDB...
         </span>
       </div>
@@ -220,17 +220,17 @@ export default function Profile() {
       />
 
       {/* Profile Completion Indicator */}
-      <Card padding="md" className="bg-gradient-to-r from-brand-50/70 via-white to-indigo-50/50 border-brand-200">
+      <Card padding="md" className="bg-gradient-to-r from-amber-500/10 via-[#0E121D] to-indigo-500/10 border border-amber-400/20">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-brand-700">
+            <div className="text-xs font-bold uppercase tracking-wider text-amber-400">
               Profile Completeness
             </div>
-            <h3 className="text-base font-extrabold text-slate-900 mt-0.5">
+            <h3 className="text-base font-extrabold text-white mt-0.5">
               {completionPercent}% Completed
             </h3>
           </div>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-slate-400">
             {completionPercent === 100
               ? '🎉 Profile 100% complete and ready for skill assessments!'
               : 'Complete all academic fields, career goal, and skills to unlock 100%'}
@@ -245,55 +245,55 @@ export default function Profile() {
 
       {/* Success banner */}
       {isSaved && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2 animate-in fade-in duration-200">
-          <Check className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-2 animate-in fade-in duration-200">
+          <Check className="w-5 h-5 text-emerald-400 flex-shrink-0" />
           <span>Your profile details, target career, and skill proficiencies have been saved to MongoDB.</span>
         </div>
       )}
 
       {/* Error banner */}
       {errorBanner && (
-        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
           <span>{errorBanner}</span>
         </div>
       )}
 
       {/* 1. Academic & Personal Information Form */}
       <Card padding="lg">
-        <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
-          <User className="w-5 h-5 text-brand-600" />
+        <h2 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
+          <User className="w-5 h-5 text-amber-400" />
           <span>Academic & Personal Information</span>
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
               Full Name *
             </label>
             <input
               type="text"
               value={profile.name || ''}
               onChange={(e) => handleInputChange('name', e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-amber-400/50"
               required
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
               Email Address (Account Identifier)
             </label>
             <input
               type="email"
               value={profile.email || ''}
               disabled
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-slate-100 text-slate-500 cursor-not-allowed"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-white/[0.06] text-sm bg-white/[0.02] text-slate-500 cursor-not-allowed"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
               Degree / Education
             </label>
             <input
@@ -301,12 +301,12 @@ export default function Profile() {
               value={profile.education || ''}
               onChange={(e) => handleInputChange('education', e.target.value)}
               placeholder="e.g. B.Tech"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400/50"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
               College / University
             </label>
             <input
@@ -314,12 +314,12 @@ export default function Profile() {
               value={profile.college || ''}
               onChange={(e) => handleInputChange('college', e.target.value)}
               placeholder="e.g. National Institute of Technology"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400/50"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
               Branch / Specialization
             </label>
             <input
@@ -327,18 +327,18 @@ export default function Profile() {
               value={profile.branch || ''}
               onChange={(e) => handleInputChange('branch', e.target.value)}
               placeholder="e.g. Computer Science (AIML)"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400/50"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
               Current Semester
             </label>
             <select
               value={profile.semester || '5th'}
               onChange={(e) => handleInputChange('semester', e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0E121D] border border-white/10 text-white text-sm focus:outline-none focus:border-amber-400/50 cursor-pointer"
             >
               <option value="1st">1st Semester</option>
               <option value="2nd">2nd Semester</option>
@@ -357,14 +357,14 @@ export default function Profile() {
       <Card padding="lg">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1.5">
-              <Compass className="w-4 h-4 text-brand-600" />
+            <div className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1 flex items-center gap-1.5">
+              <Compass className="w-4 h-4 text-amber-400" />
               <span>Target Career Role</span>
             </div>
-            <h3 className="text-xl font-extrabold text-slate-900">
+            <h3 className="text-xl font-extrabold text-white">
               {profile.targetCareer?.title || 'No Career Selected Yet'}
             </h3>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               {profile.targetCareer?.category || 'Select an in-demand engineering track to calibrate your roadmaps.'}
             </p>
           </div>
@@ -380,19 +380,19 @@ export default function Profile() {
       {/* 3. Selected Skills & Proficiency Manager */}
       <Card padding="lg" className="space-y-6">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <Code2 className="w-5 h-5 text-brand-600" />
+          <h2 className="text-lg font-bold text-white flex items-center gap-2">
+            <Code2 className="w-5 h-5 text-amber-400" />
             <span>My Current Skills & Proficiency</span>
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             Choose the technical skills you currently possess and assign your self-assessed proficiency level.
           </p>
         </div>
 
         {/* Currently Selected Skills List */}
         {profile.skills.length === 0 ? (
-          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-            <p className="text-xs text-slate-500">
+          <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 text-center">
+            <p className="text-xs text-slate-400">
               No skills selected yet. Browse the catalog below to add skills to your profile.
             </p>
           </div>
@@ -407,29 +407,29 @@ export default function Profile() {
               return (
                 <div
                   key={skillId}
-                  className="p-3.5 rounded-xl border border-brand-200 bg-brand-50/30 flex flex-col justify-between space-y-3"
+                  className="p-3.5 rounded-xl border border-white/10 bg-white/[0.03] flex flex-col justify-between space-y-3"
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900">{skillName}</h4>
-                      <span className="text-[11px] text-slate-500">{skillCat}</span>
+                      <h4 className="text-sm font-bold text-white">{skillName}</h4>
+                      <span className="text-[11px] text-slate-400">{skillCat}</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleRemoveSkill(skillId)}
-                      className="text-slate-400 hover:text-rose-500 transition-colors p-1"
+                      className="text-slate-400 hover:text-rose-400 transition-colors p-1 cursor-pointer"
                       title="Remove skill"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-brand-100">
-                    <span className="text-[11px] font-semibold text-slate-600">Level:</span>
+                  <div className="flex items-center justify-between pt-2 border-t border-white/[0.06]">
+                    <span className="text-[11px] font-semibold text-slate-400">Level:</span>
                     <select
                       value={item.level || 'Beginner'}
                       onChange={(e) => handleLevelChange(skillId, e.target.value)}
-                      className="px-2 py-1 rounded-lg border border-brand-300 text-xs font-semibold text-brand-800 bg-white focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      className="px-2 py-1 rounded-lg border border-white/10 text-xs font-semibold text-amber-300 bg-[#0E121D] focus:outline-none focus:border-amber-400/50 cursor-pointer"
                     >
                       <option value="Beginner">Beginner</option>
                       <option value="Intermediate">Intermediate</option>
@@ -443,11 +443,12 @@ export default function Profile() {
         )}
 
         {/* Available Skills Browser to Add New Skills */}
-        <div className="pt-6 border-t border-slate-100 space-y-4">
+        <div className="pt-6 border-t border-white/[0.08] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h3 className="text-sm font-bold text-slate-900">
+            <h3 className="text-sm font-bold text-white">
               Browse Available Skills to Add
             </h3>
+
             {/* Category Filter Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
               {categories.map((cat) => (
@@ -457,8 +458,8 @@ export default function Profile() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-brand-600 text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+                      ? 'bg-amber-400 text-slate-950 font-bold shadow-[0_0_15px_rgba(245,158,11,0.3)]'
+                      : 'bg-white/[0.04] text-slate-400 border border-white/10 hover:bg-white/[0.08] hover:text-white'
                   }`}
                 >
                   {cat}
@@ -480,21 +481,21 @@ export default function Profile() {
                   onClick={() => handleToggleSkill(skill)}
                   className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between ${
                     isSelected
-                      ? 'bg-brand-600 border-brand-600 text-white shadow-xs'
-                      : 'bg-white border-slate-200 hover:border-slate-300 text-slate-800'
+                      ? 'bg-amber-400/15 border-amber-400/40 text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.15)]'
+                      : 'bg-white/[0.03] border-white/10 hover:border-white/20 text-slate-300 hover:text-white'
                   }`}
                 >
                   <div className="truncate pr-2">
                     <div className="text-xs font-bold truncate">{skill.name}</div>
-                    <div className={`text-[10px] truncate ${isSelected ? 'text-brand-100' : 'text-slate-400'}`}>
+                    <div className={`text-[10px] truncate ${isSelected ? 'text-amber-200/70' : 'text-slate-500'}`}>
                       {skill.category}
                     </div>
                   </div>
                   <div className="flex-shrink-0">
                     {isSelected ? (
-                      <Check className="w-4 h-4 text-white" />
+                      <Check className="w-4 h-4 text-amber-400" />
                     ) : (
-                      <Plus className="w-4 h-4 text-slate-400" />
+                      <Plus className="w-4 h-4 text-slate-500" />
                     )}
                   </div>
                 </button>

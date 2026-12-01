@@ -15,12 +15,12 @@ export default function Card({
   };
 
   const hoverStyles = hover
-    ? 'hover:border-brand-300 hover:shadow-soft transition-all duration-200'
-    : '';
+    ? 'hover:border-amber-400/30 hover:shadow-[0_10px_40px_rgba(0,0,0,0.6)] hover:-translate-y-0.5 transition-all duration-200'
+    : 'transition-all duration-200';
 
   return (
     <div
-      className={`bg-white rounded-2xl border border-slate-200/80 shadow-xs text-slate-900 ${paddingStyles[padding] || paddingStyles.md} ${hoverStyles} ${className}`}
+      className={`bg-[#0A0D15]/90 rounded-2xl border border-white/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.4)] text-slate-100 backdrop-blur-xl ${paddingStyles[padding] || paddingStyles.md} ${hoverStyles} ${className}`}
       {...props}
     >
       {children}

@@ -8,7 +8,8 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(null);
 
-  const API_URL = 'http://127.0.0.1:5000/api/auth';
+  const BASE_URL = import.meta.env.VITE_API_URL || '/api';
+  const API_URL = `${BASE_URL}/auth`;
 
   // Check and restore user session from localStorage on initial load
   useEffect(() => {
@@ -114,6 +115,64 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // Request OTP code sent to email
+  const sendOtp = async (email) => {
+    try {
+      const response = await fetch(`${API_URL}/send-otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      let data = {};
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error('Backend server is temporarily unreachable. Please ensure the backend is running.');
+      }
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to send verification code.');
+      }
+      return { success: true, message: data.message, demoOtp: data.demoOtp };
+    } catch (err) {
+      return { success: false, message: err.message };
+    }
+  };
+
+  // Verify OTP and authenticate user without password
+  const loginWithOtp = async (email, otp) => {
+    setLoading(true);
+    setAuthError(null);
+    try {
+      const response = await fetch(`${API_URL}/verify-otp-login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, otp }),
+      });
+
+      let data = {};
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error('Backend server is temporarily unreachable. Please ensure the backend is running.');
+      }
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Invalid or expired OTP code.');
+      }
+
+      localStorage.setItem('skillbridge_token', data.token);
+      localStorage.setItem('skillbridge_user', JSON.stringify(data.user));
+      setToken(data.token);
+      setUser(data.user);
+      setLoading(false);
+      return { success: true, role: data.user.role };
+    } catch (err) {
+      setAuthError(err.message);
+      setLoading(false);
+      return { success: false, message: err.message };
+    }
+  };
+
   // Logout action
   const logout = () => {
     localStorage.removeItem('skillbridge_token');
@@ -132,6 +191,8 @@ export const AuthProvider = ({ children }) => {
         authError,
         isAuthenticated: !!token,
         login,
+        loginWithOtp,
+        sendOtp,
         register,
         logout,
         updateUser,

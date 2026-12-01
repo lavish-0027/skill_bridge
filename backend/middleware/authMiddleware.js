@@ -17,7 +17,9 @@ export const protect = async (req, res, next) => {
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
       // Fetch user from MongoDB (excluding password) and attach to req
-      req.user = await User.findById(decoded.id).select('-password');
+      req.user = await User.findById(decoded.id)
+        .select('-password')
+        .populate('targetCareer', 'title category');
 
       if (!req.user) {
         res.status(401);
@@ -46,7 +48,9 @@ export const optionalProtect = async (req, res, next) => {
     try {
       const token = req.headers.authorization.split(' ')[1];
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
-      req.user = await User.findById(decoded.id).select('-password');
+      req.user = await User.findById(decoded.id)
+        .select('-password')
+        .populate('targetCareer', 'title category');
     } catch (error) {
       // Ignore token failure for optional auth
     }

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Sparkles, User, Mail, Lock, School, BookOpen, ArrowRight, AlertCircle } from 'lucide-react';
+import { Sparkles, User, Mail, Lock, School, BookOpen, ArrowRight, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import Button from '../../components/common/Button';
 import Card from '../../components/common/Card';
 import { useAuth } from '../../context/AuthContext';
@@ -21,6 +21,19 @@ export default function RegisterPage() {
 
   const [formError, setFormError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const passwordInputRef = useRef(null);
+
+  const togglePasswordVisibility = () => {
+    setShowPassword((prev) => {
+      const nextState = !prev;
+      // Direct DOM update ensures instantaneous change regardless of browser focus/gesture state
+      if (passwordInputRef.current) {
+        passwordInputRef.current.type = nextState ? 'text' : 'password';
+      }
+      return nextState;
+    });
+  };
 
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -70,7 +83,11 @@ export default function RegisterPage() {
     setIsSubmitting(false);
 
     if (result.success) {
-      navigate('/student/dashboard');
+      if (formData.role === 'admin') {
+        navigate('/admin/dashboard');
+      } else {
+        navigate('/student/dashboard');
+      }
     } else {
       setFormError(result.message || 'Registration failed.');
     }
@@ -149,17 +166,35 @@ export default function RegisterPage() {
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                 Password (min 6 characters) *
               </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+              <div className="relative flex items-center">
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none z-10" />
                 <input
-                  type="password"
+                  ref={passwordInputRef}
+                  type={showPassword ? 'text' : 'password'}
                   name="password"
-                  placeholder="••••••••"
+                  placeholder="Enter at least 6 characters"
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full pl-10 pr-12 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-colors"
                   required
                 />
+                <button
+                  type="button"
+                  onClick={togglePasswordVisibility}
+                  className={`absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg z-30 transition-all cursor-pointer ${
+                    showPassword
+                      ? 'text-amber-400 bg-amber-400/15 border border-amber-400/30'
+                      : 'text-slate-400 hover:text-white hover:bg-white/[0.08]'
+                  }`}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4 pointer-events-none" />
+                  ) : (
+                    <Eye className="w-4 h-4 pointer-events-none" />
+                  )}
+                </button>
               </div>
             </div>
 
